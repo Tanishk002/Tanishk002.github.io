@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tanishk Bhardwaj (T07) — Discord Bots, Tier Testing & Minecraft Systems</title>
+<meta name="description" content="Tanishk Bhardwaj builds Discord bots, tier-testing systems and Minecraft server backends. Admin on a 40K-member community, experience across 100+ Discord servers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0d0d10;
+  --ink-2:#141419;
+  --ink-3:#1b1b22;
+  --paper:#f4f1ea;
+  --paper-2:#ece7db;
+  --mute:#a3a3ad;
+  --mute-on-paper:#66635c;
+  --line:rgba(244,241,234,.14);
+  --line-dark:rgba(13,13,16,.16);
+  --accent:#ff4d00;
+  --accent-soft:rgba(255,77,0,.14);
+  --green:#3ddc97;
+  --disp:"Inter Tight",system-ui,sans-serif;
+  --body:"Inter",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,monospace;
+  --serif:"Instrument Serif",Georgia,serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:5rem}
+body{
+  margin:0;background:var(--ink);color:var(--paper);
+  font:400 1.0625rem/1.65 var(--body);
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+::selection{background:var(--accent);color:#fff}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:var(--disp);font-weight:700;letter-spacing:-.03em;line-height:.98;margin:0}
+p{margin:0 0 1rem}
+.wrap{max-width:1280px;margin:0 auto;padding:0 1.5rem}
+.mono-label{
+  font:500 .72rem var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--accent);
+  display:flex;align-items:center;gap:.9rem;margin-bottom:1.4rem;
+}
+.mono-label::before{content:"";width:2rem;height:1px;background:var(--accent)}
+.mono-label.on-paper{color:#c23a00}
+.serif-it{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:0;text-transform:none}
+
+/* ---------- Nav ---------- */
+.nav{
+  position:fixed;inset:0 0 auto 0;z-index:80;
+  transition:background .35s,border-color .35s,backdrop-filter .35s;
+  border-bottom:1px solid transparent;
+}
+.nav.sc{background:rgba(13,13,16,.82);backdrop-filter:blur(14px);border-bottom-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:4.4rem;gap:1rem}
+.logo{display:flex;align-items:baseline;gap:.7rem;text-decoration:none}
+.logo b{font:800 1.35rem var(--disp);letter-spacing:-.02em}
+.logo b sup{font-size:.55rem;color:var(--accent)}
+.logo span{font:500 .78rem var(--mono);color:var(--mute);letter-spacing:.06em}
+.nav-links{display:flex;gap:2.1rem;list-style:none;margin:0;padding:0}
+.nav-links a{
+  text-decoration:none;font:600 .8rem var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);
+  transition:color .2s;position:relative;padding:.3rem 0;
+}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:1px;background:var(--accent);transform:scaleX(0);transform-origin:right;transition:transform .3s}
+.nav-links a:hover{color:var(--paper)}
+.nav-links a:hover::after{transform:scaleX(1);transform-origin:left}
+.nav-clock{font:500 .75rem var(--mono);color:var(--mute);letter-spacing:.08em}
+.nav-clock b{color:var(--paper);font-weight:500}
+.btn{
+  display:inline-flex;align-items:center;gap:.55rem;padding:.85rem 1.6rem;border-radius:99px;
+  font:600 .92rem var(--body);text-decoration:none;border:1px solid var(--paper);background:none;color:var(--paper);
+  cursor:pointer;transition:background .25s,color .25s,border-color .25s,transform .2s;
+}
+.btn:hover{background:var(--paper);color:var(--ink)}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.pri:hover{background:#fff;border-color:#fff;color:var(--ink)}
+.btn.sm{padding:.55rem 1.15rem;font-size:.8rem}
+.btn .arr{transition:transform .25s}
+.btn:hover .arr{transform:translateX(3px)}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;overflow:hidden;padding:6.8rem 0 0}
+#webgl{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero-fade{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(13,13,16,.55),transparent 32%,transparent 62%,var(--ink));pointer-events:none}
+.hero-grid-bg{
+  position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:88px 88px;
+  -webkit-mask-image:radial-gradient(ellipse 90% 70% at 50% 30%,#000 0%,transparent 75%);
+  mask-image:radial-gradient(ellipse 90% 70% at 50% 30%,#000 0%,transparent 75%);
+}
+.hero .wrap{position:relative;z-index:2;width:100%}
+.hero-top{
+  display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+  font:500 .72rem var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mute);
+  border-bottom:1px solid var(--line);padding-bottom:1rem;margin-bottom:1.7rem;
+}
+.status-dot{display:inline-block;width:.5rem;height:.5rem;border-radius:50%;background:var(--green);margin-right:.5rem;animation:pulse 2s infinite;vertical-align:1px}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(61,220,151,.55)}100%{box-shadow:0 0 0 .65rem rgba(61,220,151,0)}}
+.hero h1{font-size:clamp(2.7rem,9vw,8.2rem);font-weight:800;text-transform:uppercase;line-height:.92}
+.hero h1 .line2{display:flex;align-items:baseline;gap:.06em;flex-wrap:wrap}
+.hero h1 .outline{color:transparent;-webkit-text-stroke:2px var(--paper)}
+.hero h1 .dot{color:var(--accent);-webkit-text-stroke:0}
+.hero-sub{max-width:34rem;font-size:clamp(1.05rem,1.7vw,1.25rem);color:#d8d5cc;margin:1.5rem 0 0;line-height:1.55}
+.hero-sub .serif-it{font-size:1.25em;color:var(--paper)}
+.hero-proof{display:flex;flex-wrap:wrap;gap:.6rem .5rem;margin:1.3rem 0 1.7rem}
+.proof-chip{
+  font:500 .78rem var(--mono);letter-spacing:.04em;color:var(--paper);
+  border:1px solid var(--line);border-radius:99px;padding:.45rem .95rem;background:rgba(20,20,25,.55);backdrop-filter:blur(6px);
+}
+.proof-chip b{color:var(--accent);font-weight:700}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center}
+
+/* 3D hero scene */
+.hero-stage{position:relative;z-index:2;display:flex;justify-content:center;align-items:flex-start;margin-top:2rem;perspective:1400px;min-height:250px}
+.scene3d{position:relative;width:min(680px,92vw);height:260px;transform-style:preserve-3d;will-change:transform}
+.panel3d{
+  position:absolute;border-radius:16px;border:1px solid var(--line);
+  background:linear-gradient(160deg,#1c1c24,#121218);
+  box-shadow:0 40px 80px -30px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.07);
+  overflow:hidden;
+}
+.panel-main{width:min(520px,86vw);left:50%;top:14px;transform:translateX(-50%) translateZ(40px)}
+.panel-win{display:flex;align-items:center;gap:.45rem;padding:.65rem .9rem;border-bottom:1px solid var(--line);font:500 .68rem var(--mono);color:var(--mute);letter-spacing:.08em}
+.wdot{width:.55rem;height:.55rem;border-radius:50%}
+.panel-body{padding:1rem 1.15rem 1.2rem;font:400 .8rem/1.85 var(--mono)}
+.panel-body .cmd{color:var(--paper)}
+.panel-body .cmd::before{content:"› ";color:var(--accent)}
+.panel-body .ok{color:var(--green)}
+.panel-body .dim{color:var(--mute)}
+.panel-body .caret{display:inline-block;width:.5rem;height:.95em;background:var(--accent);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.panel-float{width:210px;padding:.85rem 1rem;backdrop-filter:blur(8px)}
+.panel-ammo{left:0;top:0;transform:translateZ(110px) rotate(-4deg)}
+.panel-queue{right:0;top:52px;transform:translateZ(80px) rotate(3deg)}
+.panel-up{width:200px;right:56px;bottom:-6px;transform:translateZ(140px) rotate(-2deg)}
+.pf-title{font:700 .62rem var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-bottom:.55rem;display:flex;justify-content:space-between;align-items:center}
+.pf-title .live{color:var(--green)}
+.queue-row{display:flex;justify-content:space-between;font:500 .74rem var(--mono);padding:.28rem 0;border-bottom:1px dashed rgba(244,241,234,.12);color:#d8d5cc}
+.queue-row:last-child{border-bottom:0}
+.queue-row .n{color:var(--accent)}
+.big-stat{font:800 1.9rem/1 var(--disp);letter-spacing:-.03em}
+.big-stat small{font-size:.95rem;color:var(--accent)}
+.scroll-hint{
+  position:relative;z-index:2;text-align:center;padding:1.6rem 0 1.4rem;
+  font:500 .68rem var(--mono);letter-spacing:.3em;text-transform:uppercase;color:var(--mute);
+}
+.scroll-hint::after{content:"";display:block;width:1px;height:34px;margin:.7rem auto 0;background:linear-gradient(var(--accent),transparent)}
+
+/* marquee */
+.marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:.95rem 0;background:var(--ink-2)}
+.marquee-track{display:inline-flex;white-space:nowrap;animation:mq 34s linear infinite;font:600 .8rem var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
+.marquee-track span{padding:0 1.4rem}
+.marquee-track .a{color:var(--accent)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ---------- Generic sections ---------- */
+.sec{padding:7.5rem 0;position:relative}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;flex-wrap:wrap;margin-bottom:3.2rem}
+.sec-head h2{font-size:clamp(2.2rem,5.2vw,4.1rem);max-width:15ch}
+.sec-head h2 .serif-it{font-size:1.08em;color:var(--accent)}
+.sec-head p.side{color:var(--mute);max-width:38ch;margin:0}
+.on-paper-sec{background:var(--paper);color:var(--ink)}
+.on-paper-sec .sec-head p.side{color:var(--mute-on-paper)}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-bottom:4.5rem;background:var(--ink-2)}
+.stat{padding:2rem 1.4rem 1.8rem;border-right:1px solid var(--line)}
+.stat:last-child{border-right:0}
+.stat b{display:block;font:800 clamp(2.3rem,4.5vw,3.6rem)/1 var(--disp);letter-spacing:-.03em}
+.stat b em{font-style:normal;color:var(--accent)}
+.stat span{display:block;margin-top:.6rem;color:var(--mute);font-size:.92rem;line-height:1.45}
+
+/* why cards */
+.grid4{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem;perspective:1200px}
+.rs{
+  background:var(--ink-2);border:1px solid var(--line);border-radius:18px;padding:2rem;position:relative;
+  transform-style:preserve-3d;transition:border-color .3s;overflow:hidden;
+}
+.rs:hover{border-color:rgba(255,77,0,.55)}
+.rs .n{font:500 .75rem var(--mono);color:var(--accent);letter-spacing:.14em}
+.rs h3{font-size:1.55rem;margin:.9rem 0 .6rem;transform:translateZ(30px)}
+.rs p{color:var(--mute);margin:0;transform:translateZ(20px)}
+.glare{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;
+  background:radial-gradient(420px circle at var(--gx,50%) var(--gy,50%),rgba(255,77,0,.13),transparent 65%)}
+.rs:hover .glare,.tilt:hover .glare{opacity:1}
+
+/* ---------- Work (horizontal on desktop) ---------- */
+.work-sec{background:var(--paper);color:var(--ink);overflow:hidden}
+.work-pin{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:6rem 0 4rem}
+.work-head{display:flex;justify-content:space-between;align-items:flex-end;gap:1.5rem;flex-wrap:wrap;margin-bottom:2.2rem;width:100%}
+.work-head h2{font-size:clamp(2.2rem,5.2vw,4.1rem)}
+.work-head h2 .serif-it{color:var(--accent)}
+.drag-hint{font:500 .72rem var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--mute-on-paper)}
+.track{display:flex;gap:1.4rem;padding:0 1.5rem;width:max-content;will-change:transform;perspective:1600px}
+.wcard{
+  width:min(84vw,560px);min-height:27.5rem;background:var(--ink);color:var(--paper);border-radius:22px;
+  padding:1.6rem;display:flex;flex-direction:column;position:relative;overflow:hidden;
+  transform-style:preserve-3d;box-shadow:0 30px 60px -30px rgba(13,13,16,.45);
+}
+.wcard.c-accent{background:var(--accent)}
+.wcard.c-3{background:var(--ink-3)}
+.wcard-top{display:flex;justify-content:space-between;align-items:flex-start;transform:translateZ(40px)}
+.wcard .num{font:800 2.6rem/1 var(--disp);color:var(--accent)}
+.c-accent .num{color:#fff}
+.tag{font:500 .66rem var(--mono);letter-spacing:.14em;text-transform:uppercase;border:1px solid rgba(244,241,234,.35);border-radius:99px;padding:.3rem .8rem}
+.wviz{
+  margin:1.4rem 0 1.2rem;border:1px solid var(--line);border-radius:14px;background:rgba(0,0,0,.28);
+  padding:1rem 1.1rem;font:400 .78rem/1.8 var(--mono);transform:translateZ(55px);min-height:118px;
+}
+.wviz .ok{color:var(--green)} .wviz .dim{color:var(--mute)} .wviz .acc{color:var(--accent)} .wviz .w{color:var(--paper)}
+.c-accent .wviz .acc{color:#ffd9c2}
+.c-accent .wviz .ok{color:#8affc0}
+.c-accent .wviz .dim{color:rgba(255,255,255,.65)}
+.wcard h3{font-size:clamp(1.7rem,3vw,2.3rem);transform:translateZ(35px)}
+.wcard .one{color:#c9c6bb;margin:.55rem 0 1.1rem;transform:translateZ(25px)}
+.wcard dl{margin:0;display:grid;grid-template-columns:4.6rem 1fr;gap:.55rem 1rem;font-size:.92rem;transform:translateZ(25px)}
+.wcard dt{font:700 .66rem var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--accent);padding-top:.3rem}
+.c-accent dt{color:#fff}
+.wcard dd{margin:0;color:#ddd9cd}
+.wcard .foot{margin-top:auto;padding-top:1.4rem;font:500 .72rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);transform:translateZ(30px)}
+.progress-track{height:2px;background:var(--line-dark);margin:2.4rem 1.5rem 0;border-radius:2px;overflow:hidden}
+.progress-fill{height:100%;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:left}
+
+/* ---------- Experience ---------- */
+.exp-rows{border-top:1px solid var(--line)}
+.exp-row{
+  display:grid;grid-template-columns:15rem 1fr 1fr;gap:1.5rem;padding:2rem .4rem;
+  border-bottom:1px solid var(--line);align-items:start;transition:background .3s,padding-left .3s;
+}
+.exp-row:hover{background:var(--ink-2);padding-left:1.2rem}
+.exp-row .when{font:500 .75rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);padding-top:.35rem}
+.exp-row h3{font-size:1.5rem;margin-bottom:.35rem}
+.exp-row p{margin:0;color:var(--mute)}
+.exp-row ul{margin:0;padding-left:1.1rem;color:var(--mute);font-size:.95rem}
+.exp-row li{margin-bottom:.3rem}
+.exp-row li::marker{color:var(--accent)}
+
+/* ---------- Process ---------- */
+.proc{background:var(--ink-2)}
+.steps{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:1.6rem;padding-top:2.2rem;perspective:1000px}
+.steps::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--line)}
+.steps .fill{position:absolute;left:0;top:0;height:1px;width:100%;background:var(--accent);transform:scaleX(var(--pr,0));transform-origin:left}
+.step{transform-style:preserve-3d}
+.step .b{font:800 2.2rem/1 var(--disp);color:transparent;-webkit-text-stroke:1.5px var(--accent)}
+.step h3{font-size:1.35rem;margin:.9rem 0 .5rem}
+.step p{margin:0;color:var(--mute);font-size:.96rem}
+
+/* ---------- Services ---------- */
+.svc-list{border-top:1px solid var(--line)}
+.svc-list a{
+  position:relative;display:grid;grid-template-columns:4rem 1.1fr 1fr 2rem;gap:1.2rem;align-items:center;
+  padding:1.7rem .6rem;border-bottom:1px solid var(--line);text-decoration:none;overflow:hidden;
+}
+.svc-list a::before{content:"";position:absolute;inset:0;background:var(--paper);transform:translateY(101%);transition:transform .45s cubic-bezier(.7,0,.2,1)}
+.svc-list a:hover::before{transform:none}
+.svc-list a>*{position:relative;transition:color .3s,transform .3s}
+.svc-list a:hover>*{color:var(--ink)}
+.svc-list a:hover .arr-s{transform:translateX(5px)}
+.svc-list .n{font:500 .8rem var(--mono);color:var(--accent)}
+.svc-list h3{font-size:clamp(1.3rem,2.8vw,2rem)}
+.svc-list p{margin:0;color:var(--mute)}
+.svc-list .arr-s{font-size:1.3rem;color:var(--accent);text-align:right}
+
+/* ---------- FAQ ---------- */
+.faq-sec{background:var(--ink-2)}
+.q{border-top:1px solid var(--line)}
+.q:last-child{border-bottom:1px solid var(--line)}
+.q button{
+  all:unset;box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;gap:1rem;width:100%;
+  padding:1.6rem .3rem;cursor:pointer;font:600 clamp(1.05rem,2.2vw,1.4rem) var(--disp);letter-spacing:-.01em;
+}
+.q button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.q .pm{font:400 1.7rem var(--disp);color:var(--accent);transition:transform .35s;flex:none}
+.q.open .pm{transform:rotate(45deg)}
+.qa{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.8,.2,1)}
+.q.open .qa{grid-template-rows:1fr}
+.qa>div{overflow:hidden}
+.qa p{color:var(--mute);max-width:64ch;padding:0 .3rem 1.6rem;margin:0}
+.qa p b{color:var(--paper)}
+
+/* ---------- Contact ---------- */
+.contact{background:var(--paper);color:var(--ink);overflow:hidden}
+.contact h2{font-size:clamp(2.6rem,8.5vw,7.5rem);text-transform:uppercase}
+.contact h2 .serif-it{text-transform:none;color:var(--accent);font-size:1.05em}
+.contact .mono-label{color:#c23a00}
+.contact-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:3rem;margin-top:3rem;align-items:start}
+.contact p.lead{font-size:1.2rem;color:#3d3a33;max-width:44ch}
+.mail-link{
+  display:inline-block;font:800 clamp(1.05rem,2.6vw,1.8rem)/1.25 var(--disp);letter-spacing:-.02em;
+  text-decoration:none;border-bottom:3px solid var(--ink);padding-bottom:.15rem;word-break:break-all;
+  transition:color .25s,border-color .25s;
+}
+.mail-link:hover{color:var(--accent);border-color:var(--accent)}
+.contact-card{
+  border:1px solid var(--line-dark);border-radius:18px;padding:1.6rem;background:#fff;
+  transform-style:preserve-3d;box-shadow:0 24px 50px -28px rgba(13,13,16,.35);
+}
+.contact-card .t{font:500 .68rem var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--mute-on-paper);margin-bottom:1rem}
+.dc-row{display:flex;align-items:center;justify-content:space-between;gap:1rem;background:var(--ink);color:var(--paper);border-radius:12px;padding:1rem 1.1rem}
+.dc-row .u{font:700 1.05rem var(--mono)}
+.dc-row .u span{color:var(--mute);font-weight:400;font-size:.8rem;display:block}
+.copy-btn{
+  flex:none;border:1px solid rgba(244,241,234,.4);background:none;color:var(--paper);border-radius:99px;
+  font:600 .78rem var(--body);padding:.5rem 1rem;cursor:pointer;transition:background .25s,color .25s;
+}
+.copy-btn:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.toast{min-height:1.5rem;margin-top:.9rem;font:600 .88rem var(--body);color:#c23a00}
+.contact-alt{margin-top:1.2rem;font-size:.95rem;color:var(--mute-on-paper)}
+.contact-alt a{color:var(--ink);font-weight:600}
+footer{background:var(--ink);padding:2rem 0 2.6rem;color:var(--mute);font-size:.9rem;border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;align-items:center}
+footer a{text-decoration:none;color:var(--paper);font-weight:600}
+footer a:hover{color:var(--accent)}
+.foot-mono{font:500 .72rem var(--mono);letter-spacing:.14em;text-transform:uppercase}
+
+/* reveal defaults (JS enhances; no-JS still visible) */
+.js .rv{opacity:0;transform:translateY(34px)}
+.js .rv.in{opacity:1;transform:none;transition:opacity .8s ease,transform .9s cubic-bezier(.2,.9,.3,1);transition-delay:var(--d,0s)}
+
+@media(max-width:900px){
+  .nav-links{display:none}
+  .nav-clock{display:none}
+  .grid4{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr}
+  .stat:nth-child(2){border-right:0}
+  .stat:nth-child(1),.stat:nth-child(2){border-bottom:1px solid var(--line)}
+  .steps{grid-template-columns:1fr 1fr}
+  .exp-row{grid-template-columns:1fr;gap:.5rem}
+  .svc-list a{grid-template-columns:2.6rem 1fr 1.6rem}
+  .svc-list p{grid-column:2}
+  .contact-grid{grid-template-columns:1fr}
+  .work-pin{min-height:0;padding:5rem 0}
+  .track{flex-direction:column;width:auto;padding:0 1.5rem}
+  .wcard{width:100%;min-height:0}
+  .progress-track{display:none}
+  .sec{padding:5rem 0}
+}
+@media(max-width:560px){
+  .hero{padding-top:7rem}
+  .scene3d{height:300px}
+  .panel-ammo{display:none}
+  .panel-queue{width:180px;top:8px}
+  .panel-up{right:8px}
+  .steps{grid-template-columns:1fr}
+  .logo span{display:none}
+}
+@media(min-width:901px) and (max-height:800px){
+  .work-pin{padding:5.2rem 0 2.2rem}
+  .wcard{min-height:24.5rem;padding:1.35rem 1.5rem}
+  .wviz{min-height:96px;margin:1rem 0 .9rem;padding:.8rem 1rem}
+  .wcard .num{font-size:2.1rem}
+  .work-head{margin-bottom:1.5rem}
+  .progress-track{margin-top:1.6rem}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  .js .rv{opacity:1;transform:none}
+  .marquee-track{animation:none}
+}
+</style>
+<noscript><style>.rv{opacity:1!important;transform:none!important}</style></noscript>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+
+<!-- ================= NAV ================= -->
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="#top"><b>T07<sup>®</sup></b><span>TANISHK BHARDWAJ</span></a>
+    <nav aria-label="Primary">
+      <ul class="nav-links">
+        <li><a href="#work">Work</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <div style="display:flex;align-items:center;gap:1.4rem">
+      <span class="nav-clock"><span class="status-dot"></span>IN <b id="clock">--:--:--</b></span>
+      <a class="btn pri sm" href="#contact">Start a project</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="hero">
+  <canvas id="webgl" aria-hidden="true"></canvas>
+  <div class="hero-grid-bg" aria-hidden="true"></div>
+  <div class="hero-fade" aria-hidden="true"></div>
+
+  <div class="wrap">
+    <div class="hero-top">
+      <span><span class="status-dot"></span>Available for commissions</span>
+      <span>Discord systems · Minecraft · Backend</span>
+      <span>Portfolio — 2026</span>
+    </div>
+
+    <h1>
+      <span data-line>Tanishk</span>
+      <span class="line2"><span class="outline" data-line>Bhardwaj</span><span class="dot">.</span></span>
+    </h1>
+
+    <p class="hero-sub">I build the bots, <span class="serif-it">tier-testing</span> systems and server backends that keep serious Discord
+      and Minecraft communities running — fast, stable, and set up in minutes, not weekends.</p>
+
+    <div class="hero-proof" aria-label="Proof">
+      <span class="proof-chip"><b>100+</b> Discord servers worked with</span>
+      <span class="proof-chip">Admin on a <b>40K-member</b> community</span>
+      <span class="proof-chip"><b>11</b> gamemode tier queues</span>
+    </div>
+
+    <div class="hero-ctas">
+      <a class="btn pri" href="#contact">Start a project <span class="arr">→</span></a>
+      <a class="btn" href="#work">See the work</a>
+    </div>
+  </div>
+
+  <!-- 3D floating panels -->
+  <div class="hero-stage" aria-hidden="true">
+    <div class="scene3d" id="scene3d">
+      <div class="panel3d panel-main">
+        <div class="panel-win">
+          <span class="wdot" style="background:#ff5f57"></span>
+          <span class="wdot" style="background:#febc2e"></span>
+          <span class="wdot" style="background:#28c840"></span>
+          <span style="margin-left:.5rem">T07 PRIME — /setup</span>
+        </div>
+        <div class="panel-body">
+          <div class="cmd">setup community --with automod</div>
+          <div><span class="ok">✓</span> <span class="dim">24 channels · 12 roles · panels built</span></div>
+          <div><span class="ok">✓</span> <span class="dim">persistent buttons + modals armed</span></div>
+          <div><span class="ok">✓</span> <span class="dim">welcome cards online</span></div>
+          <div><span class="dim">done in</span> 38s <span class="caret"></span></div>
+        </div>
+      </div>
+
+      <div class="panel3d panel-float panel-queue">
+        <div class="pf-title"><span>PvPLeague queue</span><span class="live">● LIVE</span></div>
+        <div class="queue-row"><span>Crystal</span><span><span class="n">4</span> waiting</span></div>
+        <div class="queue-row"><span>NethPot</span><span><span class="n">2</span> waiting</span></div>
+        <div class="queue-row"><span>Sword</span><span>testing…</span></div>
+      </div>
+
+      <div class="panel3d panel-float panel-up">
+        <div class="pf-title"><span>Largest server run</span></div>
+        <div class="big-stat">40K<small> members</small></div>
+        <div style="font:400 .72rem var(--mono);color:var(--mute);margin-top:.35rem">admin · moderation · ops</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-hint">Scroll</div>
+</section>
+
+<!-- marquee -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track" id="mqTrack">
+    <span>Python</span><span class="a">·</span><span>discord.py</span><span class="a">·</span><span>Asyncio</span><span class="a">·</span>
+    <span>Tier testing systems</span><span class="a">·</span><span>Paper 1.21.1</span><span class="a">·</span><span>Skript</span><span class="a">·</span>
+    <span>SQLite</span><span class="a">·</span><span>AutoMod</span><span class="a">·</span><span>Ticket systems</span><span class="a">·</span><span>Backups</span><span class="a">·</span>
+  </div>
+</div>
+
+<!-- ================= WHY / STATS ================= -->
+<section class="sec" id="why">
+  <div class="wrap">
+    <div class="stats rv">
+      <div class="stat"><b><span data-count="100">0</span><em>+</em></b><span>Discord servers<br>worked with</span></div>
+      <div class="stat"><b><span data-count="40">0</span><em>K</em></b><span>Largest community<br>admined</span></div>
+      <div class="stat"><b><span data-count="11">0</span></b><span>Gamemode queues in<br>one tier-testing bot</span></div>
+      <div class="stat"><b><span data-count="1">0</span></b><span>Command to set up<br>a whole server</span></div>
+    </div>
+
+    <div class="mono-label rv">01 — Why hire me</div>
+    <div class="sec-head">
+      <h2 class="rv">One developer.<br>The <span class="serif-it">whole</span> stack.</h2>
+      <p class="side rv">Bots, Minecraft systems, tier-testing queues and a website — built by the same person, so every part actually fits together.</p>
+    </div>
+
+    <div class="grid4">
+      <article class="rs tilt rv">
+        <div class="glare"></div><span class="n">/ 01</span>
+        <h3>Fast, then reviewed</h3>
+        <p>I use AI-assisted workflows to move quickly, but I read and test every line myself before it goes live. Speed without the mystery bugs.</p>
+      </article>
+      <article class="rs tilt rv" style="--d:.08s">
+        <div class="glare"></div><span class="n">/ 02</span>
+        <h3>Built to stay online</h3>
+        <p>Async Python, persistent buttons and modals that survive restarts, and atomic saves — so data is never half-written when it matters.</p>
+      </article>
+      <article class="rs tilt rv" style="--d:.16s">
+        <div class="glare"></div><span class="n">/ 03</span>
+        <h3>Run servers, not just code</h3>
+        <p>I've admined a 40K-member community and worked across 100+ servers. I build for real staff teams, real queues, and real 2am problems.</p>
+      </article>
+      <article class="rs tilt rv" style="--d:.24s">
+        <div class="glare"></div><span class="n">/ 04</span>
+        <h3>Clear scope, up front</h3>
+        <p>You get a plan and a quote before I write a single line. No surprises mid-project, no “that's extra” later.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WORK ================= -->
+<section class="work-sec" id="work">
+  <div class="work-pin" id="workPin">
+    <div class="wrap work-head">
+      <div>
+        <div class="mono-label on-paper" style="margin-bottom:.8rem">02 — Selected work</div>
+        <h2>Built &amp; <span class="serif-it">shipped</span></h2>
+      </div>
+      <span class="drag-hint" id="workHint">Scroll to explore →</span>
+    </div>
+
+    <div class="track" id="track">
+      <!-- 01 -->
+      <article class="wcard tilt">
+        <div class="glare"></div>
+        <div class="wcard-top"><span class="num">01</span><span class="tag">Live · Flagship</span></div>
+        <div class="wviz">
+          <div><span class="acc">›</span> <span class="w">/setup</span></div>
+          <div><span class="ok">✓</span> <span class="dim">channels, roles, panels</span></div>
+          <div><span class="ok">✓</span> <span class="dim">join-to-create voice</span></div>
+          <div><span class="dim">setup time&nbsp;&nbsp;</span><span class="w">manual: hours → T07: ~1 min</span></div>
+        </div>
+        <h3>T07 PRIME</h3>
+        <p class="one">A community server, configured end-to-end by one command.</p>
+        <dl>
+          <dt>Goal</dt><dd>Take a server from empty to fully set up without hours of manual clicking.</dd>
+          <dt>Built</dt><dd>One-command setup for channels, roles and panels. Persistent views &amp; modals, join-to-create voice, generated welcome cards, AutoMod.</dd>
+          <dt>Stack</dt><dd>Python · discord.py · Pillow · atomic JSON</dd>
+        </dl>
+        <div class="foot">Discord bot — server automation</div>
+      </article>
+
+      <!-- 02 -->
+      <article class="wcard c-accent tilt">
+        <div class="glare"></div>
+        <div class="wcard-top"><span class="num">02</span><span class="tag">Tier testing</span></div>
+        <div class="wviz">
+          <div><span class="w">Crystal</span> <span class="dim">———</span> <span class="acc">4 in queue</span></div>
+          <div><span class="w">NethPot</span> <span class="dim">———</span> <span class="acc">2 in queue</span></div>
+          <div><span class="w">Sword</span> <span class="dim">———</span> <span class="ok">testing now</span></div>
+          <div><span class="dim">+ 8 more gamemodes, one bot</span></div>
+        </div>
+        <h3>PvPLeague</h3>
+        <p class="one">Tier testing for competitive Minecraft PvP, without the chaos.</p>
+        <dl>
+          <dt>Goal</dt><dd>Run fair, organized tier tests across many gamemodes at once.</dd>
+          <dt>Built</dt><dd>Per-gamemode waitlists (11 modes), private testing channels, player profiles, kit cooldowns and persistent queue state across restarts.</dd>
+          <dt>Stack</dt><dd>Python · discord.py · SQLite · aiosqlite</dd>
+        </dl>
+        <div class="foot">Discord bot — queues · profiles · cooldowns</div>
+      </article>
+
+      <!-- 03 -->
+      <article class="wcard c-3 tilt">
+        <div class="glare"></div>
+        <div class="wcard-top"><span class="num">03</span><span class="tag">Service</span></div>
+        <div class="wviz">
+          <div><span class="ok">●</span> <span class="w">paper-1.21.1</span> <span class="dim">online</span></div>
+          <div><span class="dim">economy balance</span> <span class="w">✓ tuned</span></div>
+          <div><span class="dim">backups&nbsp;&nbsp;</span> <span class="w">automated · rolling</span></div>
+        </div>
+        <h3>Minecraft servers</h3>
+        <p class="one">An SMP that launches with the economy already working.</p>
+        <dl>
+          <dt>Goal</dt><dd>Launch a Paper SMP with shops, economy and tooling ready on day one.</dd>
+          <dt>Built</dt><dd>Paper 1.21.1 setup, balanced economy, GUI shops, custom Skripts and automated rolling backups.</dd>
+          <dt>Stack</dt><dd>Paper · Skript · configuration</dd>
+        </dl>
+        <div class="foot">Minecraft — SMP setup &amp; tooling</div>
+      </article>
+
+      <!-- 04 -->
+      <article class="wcard tilt">
+        <div class="glare"></div>
+        <div class="wcard-top"><span class="num">04</span><span class="tag">Service</span></div>
+        <div class="wviz">
+          <div><span class="dim">$</span> <span class="w">lighthouse</span> <span class="dim">——</span> <span class="ok">fast, responsive</span></div>
+          <div><span class="dim">layout&nbsp;&nbsp;</span><span class="w">mobile-first</span></div>
+          <div><span class="dim">motion&nbsp;&nbsp;&nbsp;</span><span class="w">smooth, subtle</span></div>
+        </div>
+        <h3>Websites</h3>
+        <p class="one">A page that loads fast and looks like you meant it.</p>
+        <dl>
+          <dt>Goal</dt><dd>Give a community or creator a sharp homepage that doesn't feel generic.</dd>
+          <dt>Built</dt><dd>Responsive landing pages with clean UI, real motion and fast load times — like this one.</dd>
+          <dt>Stack</dt><dd>HTML · CSS · JavaScript</dd>
+        </dl>
+        <div class="foot">Web — landing pages</div>
+      </article>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="workProgress"></div></div>
+  </div>
+</section>
+
+<!-- ================= EXPERIENCE ================= -->
+<section class="sec" id="experience">
+  <div class="wrap">
+    <div class="mono-label rv">03 — Experience</div>
+    <div class="sec-head">
+      <h2 class="rv">The part screenshots <span class="serif-it">don't</span> show.</h2>
+      <p class="side rv">Code is half the job. The other half is having actually run communities at scale — and knowing what breaks first.</p>
+    </div>
+
+    <div class="exp-rows rv">
+      <div class="exp-row">
+        <div class="when">Admin — 40K members</div>
+        <div>
+          <h3>Admin, 40,000-member Discord server</h3>
+          <p>Day-to-day operations for one of the largest communities I've worked with.</p>
+        </div>
+        <ul>
+          <li>Staff coordination &amp; moderation oversight</li>
+          <li>AutoMod tuning, ticket flow, escalation rules</li>
+          <li>What “busy” actually looks like at 40K scale</li>
+        </ul>
+      </div>
+
+      <div class="exp-row">
+        <div class="when">100+ servers</div>
+        <div>
+          <h3>Discord systems across 100+ communities</h3>
+          <p>Bots, setups and automation shipped for server owners, creators and communities of every size.</p>
+        </div>
+        <ul>
+          <li>Slash commands, buttons, modals &amp; embeds</li>
+          <li>Server-setup automation and ticket systems</li>
+          <li>Backup, persistence and reliability work</li>
+        </ul>
+      </div>
+
+      <div class="exp-row">
+        <div class="when">Tier testing</div>
+        <div>
+          <h3>Tier-testing systems — PvPLeague</h3>
+          <p>Competitive PvP test infrastructure for 11 gamemodes, built to survive restarts mid-queue.</p>
+        </div>
+        <ul>
+          <li>Per-mode waitlists &amp; private test channels</li>
+          <li>Player profiles, kit cooldowns, result logging</li>
+          <li>SQLite-backed state, persistent views</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROCESS ================= -->
+<section class="sec proc" id="process">
+  <div class="wrap">
+    <div class="mono-label rv">04 — Process</div>
+    <div class="sec-head">
+      <h2 class="rv">First message<br>to <span class="serif-it">live.</span></h2>
+    </div>
+    <div class="steps" id="steps">
+      <span class="fill"></span>
+      <div class="step rv"><div class="b">01</div><h3>Brief</h3><p>You tell me what you need, what “done” looks like, and when. Rough is fine — I'll ask the rest.</p></div>
+      <div class="step rv" style="--d:.1s"><div class="b">02</div><h3>Plan</h3><p>You get a scope, a plan and a quote before any code. Approve it, or walk away — no pressure either way.</p></div>
+      <div class="step rv" style="--d:.2s"><div class="b">03</div><h3>Build</h3><p>I build in stages and test as I go. You see progress, not silence, and can steer while it's cheap to change.</p></div>
+      <div class="step rv" style="--d:.3s"><div class="b">04</div><h3>Launch</h3><p>It goes live in your server. If something surfaces after launch, I fix it — that's part of the job.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SERVICES ================= -->
+<section class="sec" id="services">
+  <div class="wrap">
+    <div class="mono-label rv">05 — Services</div>
+    <div class="sec-head">
+      <h2 class="rv">What I can build<br>for <span class="serif-it">you.</span></h2>
+      <p class="side rv">For server owners, creators and communities. Pick a row — it takes you straight to contact.</p>
+    </div>
+    <div class="svc-list rv">
+      <a href="#contact"><span class="n">/ 01</span><h3>Custom Discord bots</h3><p>Slash commands, buttons, modals, embeds, AutoMod and ticket systems.</p><span class="arr-s">→</span></a>
+      <a href="#contact"><span class="n">/ 02</span><h3>Tier testing &amp; queues</h3><p>11-gamemode waitlists, private test channels, player profiles and kit cooldowns.</p><span class="arr-s">→</span></a>
+      <a href="#contact"><span class="n">/ 03</span><h3>Server setup automation</h3><p>One command that builds channels, roles and panels — T07 PRIME style.</p><span class="arr-s">→</span></a>
+      <a href="#contact"><span class="n">/ 04</span><h3>Minecraft server tech</h3><p>Paper SMP setup, balanced economy, GUI shops and custom Skripts.</p><span class="arr-s">→</span></a>
+      <a href="#contact"><span class="n">/ 05</span><h3>Backups &amp; reliability</h3><p>Automated rolling backups, atomic saves, bots that survive restarts.</p><span class="arr-s">→</span></a>
+      <a href="#contact"><span class="n">/ 06</span><h3>Websites</h3><p>Responsive landing pages that load fast and look intentional.</p><span class="arr-s">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="sec faq-sec" id="faq">
+  <div class="wrap">
+    <div class="mono-label rv">06 — Questions</div>
+    <div class="sec-head">
+      <h2 class="rv">Before you <span class="serif-it">message</span> me.</h2>
+    </div>
+    <div class="rv">
+      <div class="q open">
+        <button aria-expanded="true">What should I send to get started?<span class="pm" aria-hidden="true">+</span></button>
+        <div class="qa"><div><p>A short description of what you want, any examples you like, and when you need it. Screenshot of another bot or server you like beats a paragraph. Rough is fine — I'll ask the rest.</p></div></div>
+      </div>
+      <div class="q">
+        <button aria-expanded="false">Do you actually know tier testing, or is it just a queue bot?<span class="pm" aria-hidden="true">+</span></button>
+        <div class="qa"><div><p>Both. I built <b>PvPLeague</b> — per-gamemode waitlists for 11 modes, private testing channels, player profiles and kit cooldowns. If your tier system needs custom rules per mode, that's the normal case, not an edge case.</p></div></div>
+      </div>
+      <div class="q">
+        <button aria-expanded="false">How big are the servers you've worked on?<span class="pm" aria-hidden="true">+</span></button>
+        <div class="qa"><div><p>I've worked with <b>100+ Discord servers</b>, and I was an <b>admin on a 40,000-member community</b>. Small creator servers and large communities both — the systems just get more paranoid as they grow.</p></div></div>
+      </div>
+      <div class="q">
+        <button aria-expanded="false">What do you work with?<span class="pm" aria-hidden="true">+</span></button>
+        <div class="qa"><div><p>Python and discord.py for bots, Skript and Paper 1.21.1 for Minecraft servers, SQLite where data needs to persist, and HTML/CSS/JavaScript for websites.</p></div></div>
+      </div>
+      <div class="q">
+        <button aria-expanded="false">How do we talk?<span class="pm" aria-hidden="true">+</span></button>
+        <div class="qa"><div><p>Discord or email — whichever is easier. My Discord username is <b>tanishk_exe</b> and my email is in the contact section below. I don't run a public server for commissions; you DM me directly.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="sec contact" id="contact">
+  <div class="wrap">
+    <div class="mono-label rv">07 — Contact</div>
+    <h2 class="rv">Have a server<br>to <span class="serif-it">run?</span></h2>
+
+    <div class="contact-grid">
+      <div class="rv">
+        <p class="lead">Tell me what you're building — a bot, a tier-testing system, a Minecraft SMP, or a page for your community. I'll reply with questions, a plan, and a quote.</p>
+        <p style="margin-top:1.8rem">
+          <a class="mail-link" href="mailto:workwithtanishkbhardwaj@gmail.com?subject=Project%20inquiry%20—%20Discord%20%2F%20Minecraft">workwithtanishkbhardwaj@gmail.com</a>
+        </p>
+        <div style="display:flex;gap:.8rem;flex-wrap:wrap;margin-top:2rem">
+          <a class="btn pri" href="mailto:workwithtanishkbhardwaj@gmail.com?subject=Project%20inquiry%20—%20Discord%20%2F%20Minecraft">Email me <span class="arr">→</span></a>
+          <a class="btn mag" href="#top" style="color:var(--ink);border-color:var(--ink)">Back to top ↑</a>
+        </div>
+        <p class="contact-alt">Based in India (IST) · Clients worldwide · Usually replies within a day</p>
+      </div>
+
+      <div class="contact-card tilt rv" style="--d:.12s">
+        <div class="glare"></div>
+        <div class="t">Fastest way to reach me — Discord</div>
+        <div class="dc-row">
+          <div class="u"><span>Discord username</span>tanishk_exe</div>
+          <button class="copy-btn" id="copyBtn" type="button">Copy</button>
+        </div>
+        <div class="toast" id="toast" role="status" aria-live="polite"></div>
+        <p style="margin:0;color:var(--mute-on-paper);font-size:.92rem">Add me and send a DM with what you need. No server to join, no ticket queue — you talk to me directly.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Tanishk Bhardwaj — T07 PRIME</span>
+    <span class="foot-mono">Discord bots · Tier testing · Minecraft · Web</span>
+    <a href="#top">Back to top ↑</a>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var finePointer = window.matchMedia("(pointer: fine)").matches;
+  var $ = function(s, c){ return Array.prototype.slice.call((c||document).querySelectorAll(s)); };
+
+  /* ---------- Live IST clock ---------- */
+  var clock = document.getElementById("clock");
+  function tickClock(){
+    try{
+      clock.textContent = new Date().toLocaleTimeString("en-IN",{timeZone:"Asia/Kolkata",hour12:false});
+    }catch(e){ clock.textContent = new Date().toLocaleTimeString(); }
+  }
+  tickClock(); setInterval(tickClock, 1000);
+
+  /* ---------- Marquee: duplicate for seamless loop ---------- */
+  var mq = document.getElementById("mqTrack");
+  if(mq) mq.innerHTML += mq.innerHTML;
+
+  /* ---------- Nav scroll state ---------- */
+  var nav = document.getElementById("nav");
+  function onScrollNav(){ nav.classList.toggle("sc", window.scrollY > 40); }
+  window.addEventListener("scroll", onScrollNav, {passive:true}); onScrollNav();
+
+  /* ---------- Reveal on scroll ---------- */
+  var revealEls = $(".rv");
+  if("IntersectionObserver" in window && !reduced){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); }
+      });
+    }, {threshold:.12, rootMargin:"0px 0px -6% 0px"});
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add("in"); });
+  }
+
+  /* ---------- Counters ---------- */
+  function animateCount(el){
+    var to = parseInt(el.getAttribute("data-count"),10) || 0;
+    if(reduced){ el.textContent = to; return; }
+    var start = null, dur = 1400;
+    function frame(ts){
+      if(!start) start = ts;
+      var p = Math.min((ts-start)/dur, 1);
+      el.textContent = Math.round(to * (1 - Math.pow(1-p, 4)));
+      if(p < 1) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+  var counters = $("[data-count]");
+  if("IntersectionObserver" in window && !reduced){
+    var cio = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ animateCount(e.target); cio.unobserve(e.target); }
+      });
+    }, {threshold:.5});
+    counters.forEach(function(el){ cio.observe(el); });
+  } else { counters.forEach(animateCount); }
+
+  /* ---------- Process progress line ---------- */
+  var steps = document.getElementById("steps");
+  function onSteps(){
+    if(!steps) return;
+    var r = steps.getBoundingClientRect();
+    var p = (window.innerHeight * .82 - r.top) / (r.height + window.innerHeight * .25);
+    p = Math.max(0, Math.min(1, p));
+    steps.style.setProperty("--pr", p);
+  }
+  window.addEventListener("scroll", onSteps, {passive:true}); onSteps();
+
+  /* ---------- 3D tilt cards ---------- */
+  if(finePointer && !reduced){
+    $(".tilt").forEach(function(card){
+      card.addEventListener("pointermove", function(e){
+        var r = card.getBoundingClientRect();
+        var px = (e.clientX - r.left) / r.width;
+        var py = (e.clientY - r.top) / r.height;
+        card.style.transform = "perspective(1100px) rotateX(" + ((0.5-py)*9) + "deg) rotateY(" + ((px-0.5)*11) + "deg)";
+        card.style.setProperty("--gx", (px*100) + "%");
+        card.style.setProperty("--gy", (py*100) + "%");
+      });
+      card.addEventListener("pointerleave", function(){
+        card.style.transition = "transform .5s cubic-bezier(.2,.9,.3,1)";
+        card.style.transform = "";
+        setTimeout(function(){ card.style.transition = ""; }, 500);
+      });
+    });
+  }
+
+  /* ---------- Hero 3D scene follows mouse ---------- */
+  var hero = document.getElementById("hero");
+  var scene3d = document.getElementById("scene3d");
+  if(hero && scene3d && finePointer && !reduced){
+    var tx = 0, ty = 0, cx = 0, cy = 0;
+    hero.addEventListener("pointermove", function(e){
+      var r = hero.getBoundingClientRect();
+      tx = ((e.clientX - r.left) / r.width - .5) * 16;
+      ty = ((e.clientY - r.top) / r.height - .5) * -10;
+    });
+    hero.addEventListener("pointerleave", function(){ tx = 0; ty = 0; });
+    (function animScene(){
+      cx += (tx - cx) * .06; cy += (ty - cy) * .06;
+      scene3d.style.transform = "rotateY(" + cx + "deg) rotateX(" + cy + "deg)";
+      requestAnimationFrame(animScene);
+    })();
+  }
+
+  /* ---------- FAQ ---------- */
+  $(".q").forEach(function(q){
+    var btn = q.querySelector("button");
+    btn.addEventListener("click", function(){
+      var open = q.classList.toggle("open");
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  });
+
+  /* ---------- Copy Discord username ---------- */
+  var copyBtn = document.getElementById("copyBtn");
+  var toast = document.getElementById("toast");
+  copyBtn.addEventListener("click", function(){
+    function done(ok){
+      toast.textContent = ok ? "Copied — tanishk_exe. See you in DMs." : "My Discord username is: tanishk_exe";
+      copyBtn.textContent = "Copied ✓";
+      setTimeout(function(){ copyBtn.textContent = "Copy"; }, 2200);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText("tanishk_exe").then(function(){ done(true); }, function(){ done(false); });
+    } else { done(false); }
+  });
+
+  /* ---------- GSAP: hero intro + horizontal work ---------- */
+  if(window.gsap && !reduced){
+    gsap.registerPlugin(ScrollTrigger);
+
+    gsap.from(".hero h1 [data-line]", {
+      y: 70, opacity: 0, duration: .9, ease: "power4.out", stagger: .1, delay: .05
+    });
+    gsap.from(".hero-sub, .hero-proof, .hero-ctas", {
+      y: 22, opacity: 0, duration: .7, ease: "power3.out", stagger: .09, delay: .35
+    });
+    /* opacity only — the mouse loop owns this element's transform */
+    gsap.from("#scene3d", { opacity: 0, duration: 1, ease: "power2.out", delay: .5 });
+
+    /* safety: never leave hero content stuck faded if anything stalls */
+    setTimeout(function(){
+      gsap.killTweensOf(".hero-sub, .hero-proof, .hero-ctas, #scene3d, .hero h1 [data-line]");
+      gsap.set(".hero-sub, .hero-proof, .hero-ctas, .hero h1 [data-line]", {clearProps: "opacity,transform"});
+      gsap.set("#scene3d", {clearProps: "opacity"});
+    }, 3000);
+
+    var mm = gsap.matchMedia();
+    mm.add("(min-width: 901px)", function(){
+      var track = document.getElementById("track");
+      var pin = document.getElementById("workPin");
+      var progress = document.getElementById("workProgress");
+      var hint = document.getElementById("workHint");
+      function dist(){ return Math.max(0, track.scrollWidth - window.innerWidth + 48); }
+      var tween = gsap.to(track, {
+        x: function(){ return -dist(); },
+        ease: "none",
+        scrollTrigger: {
+          trigger: "#work",
+          start: "top top",
+          end: function(){ return "+=" + dist(); },
+          pin: true,
+          scrub: 1,
+          invalidateOnRefresh: true,
+          onUpdate: function(self){
+            if(progress) progress.style.transform = "scaleX(" + self.progress + ")";
+            if(hint) hint.textContent = self.progress > .97 ? "← That's all of it" : "Scrolling… " + Math.round(self.progress*100) + "%";
+          }
+        }
+      });
+      /* subtle parallax inside cards while travelling */
+      gsap.utils.toArray(".wcard .wviz").forEach(function(viz){
+        gsap.fromTo(viz, {y: 14}, {
+          y: -14, ease: "none",
+          scrollTrigger: { trigger: viz, containerAnimation: tween, start: "left right", end: "right left", scrub: true }
+        });
+      });
+      return function(){ if(hint) hint.textContent = "Scroll to explore →"; };
+    });
+  }
+
+  /* ---------- Three.js hero background ---------- */
+  (function initWebGL(){
+    var canvas = document.getElementById("webgl");
+    if(!canvas || !window.THREE || reduced) return;
+    var renderer;
+    try{
+      renderer = new THREE.WebGLRenderer({canvas: canvas, antialias: true, alpha: true});
+    }catch(e){ return; }
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+
+    var scene = new THREE.Scene();
+    scene.fog = new THREE.Fog(0x0d0d10, 18, 46);
+    var camera = new THREE.PerspectiveCamera(55, 1, .1, 120);
+    camera.position.set(0, 2.2, 14);
+
+    /* perspective grid floor */
+    var grid = new THREE.GridHelper(80, 64, 0xff4d00, 0x2a2a33);
+    grid.material.transparent = true;
+    grid.material.opacity = .35;
+    grid.position.y = -3.4;
+    scene.add(grid);
+
+    /* main wireframe structure, right side */
+    var hero3d = new THREE.Group();
+    var ico = new THREE.Mesh(
+      new THREE.IcosahedronGeometry(2.15, 1),
+      new THREE.MeshBasicMaterial({color: 0xff4d00, wireframe: true, transparent: true, opacity: .34})
+    );
+    hero3d.add(ico);
+    var inner = new THREE.Mesh(
+      new THREE.IcosahedronGeometry(1.15, 0),
+      new THREE.MeshBasicMaterial({color: 0xf4f1ea, wireframe: true, transparent: true, opacity: .2})
+    );
+    hero3d.add(inner);
+    hero3d.position.set(7.6, 1.1, -3);
+    scene.add(hero3d);
+
+    /* floating cubes */
+    var cubes = [];
+    var cubeGeo = new THREE.BoxGeometry(.32, .32, .32);
+    for(var i = 0; i < 16; i++){
+      var m = new THREE.MeshBasicMaterial({
+        color: i % 5 === 0 ? 0xff4d00 : 0x8f8f9a,
+        wireframe: true, transparent: true, opacity: i % 5 === 0 ? .55 : .28
+      });
+      var c = new THREE.Mesh(cubeGeo, m);
+      /* keep cubes right + low so they never cross the headline */
+      c.position.set(1.5 + Math.random()*10, -4.2 + Math.random()*4.6, (Math.random()-.5)*10 - 3);
+      c.rotation.set(Math.random()*3, Math.random()*3, 0);
+      c.userData = {rs: (Math.random()-.5)*.012, fs: Math.random()*.9+.4, ph: Math.random()*6.28, y: c.position.y};
+      cubes.push(c); scene.add(c);
+    }
+
+    /* particle field */
+    var pCount = 650;
+    var pos = new Float32Array(pCount * 3);
+    for(var j = 0; j < pCount; j++){
+      pos[j*3]   = (Math.random()-.5)*34;
+      pos[j*3+1] = (Math.random()-.5)*15;
+      pos[j*3+2] = (Math.random()-.5)*18 - 4;
+    }
+    var pGeo = new THREE.BufferGeometry();
+    pGeo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+    var points = new THREE.Points(pGeo, new THREE.PointsMaterial({
+      color: 0xbdbdc8, size: .045, transparent: true, opacity: .55
+    }));
+    scene.add(points);
+
+    function resize(){
+      var w = hero.clientWidth, h = hero.clientHeight;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      /* keep structure off the headline on small screens */
+      hero3d.position.x = window.innerWidth < 760 ? 2.6 : 7.6;
+      hero3d.position.y = window.innerWidth < 760 ? 3.2 : 1.1;
+      camera.updateProjectionMatrix();
+    }
+    resize();
+    window.addEventListener("resize", resize);
+
+    var mx = 0, my = 0, active = true;
+    window.addEventListener("pointermove", function(e){
+      mx = (e.clientX / window.innerWidth - .5) * 2;
+      my = (e.clientY / window.innerHeight - .5) * 2;
+    }, {passive:true});
+
+    if("IntersectionObserver" in window){
+      new IntersectionObserver(function(en){ active = en[0].isIntersecting; }, {threshold: 0}).observe(hero);
+    }
+
+    var t = 0;
+    (function loop(){
+      requestAnimationFrame(loop);
+      if(!active) return;
+      t += .008;
+      ico.rotation.y += .0032; ico.rotation.x += .0016;
+      inner.rotation.y -= .005; inner.rotation.z += .002;
+      hero3d.position.y += Math.sin(t * 1.4) * .0022;
+      cubes.forEach(function(c){
+        c.rotation.x += c.userData.rs; c.rotation.y += c.userData.rs * 1.3;
+        c.position.y = c.userData.y + Math.sin(t * c.userData.fs + c.userData.ph) * .35;
+      });
+      points.rotation.y = t * .012;
+      /* scroll: dip the camera as hero leaves */
+      var scrollP = Math.min(1, window.scrollY / Math.max(1, hero.clientHeight));
+      camera.position.x += (mx * 1.6 - camera.position.x) * .045;
+      camera.position.y += ((2.2 - my * .9 - scrollP * 2.4) - camera.position.y) * .045;
+      camera.lookAt(camera.position.x * .35, .2, -4);
+      grid.position.z = (t * 1.2) % 1.25; /* slow forward drift */
+      renderer.render(scene, camera);
+    })();
+  })();
+})();
+</script>
+</body>
+</html>
