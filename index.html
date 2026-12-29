@@ -1,1074 +1,1221 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Tanishk Bhardwaj (T07) — Discord Bots, Tier Testing & Minecraft Systems</title>
-<meta name="description" content="Tanishk Bhardwaj builds Discord bots, tier-testing systems and Minecraft server backends. Admin on a 40K-member community, experience across 100+ Discord servers.">
+<title>Tanishk Bhardwaj — Discord Bot Developer &amp; Network Manager</title>
+<meta name="description" content="Tanishk Bhardwaj (T07) builds custom Discord bots in Python and runs networks end to end. Network &amp; Staff Manager at ALPvP.net (in-game and Discord, and built its bot), owner of CloudMC, marketing manager at Sponsify. DM on Discord: tanishk.irl">
+<meta name="theme-color" content="#edf0eb">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tanishk.runs-on.dev/">
+<meta property="og:site_name" content="Tanishk Bhardwaj">
+<meta property="og:title" content="Tanishk Bhardwaj — I build the bot. I run the server. You grow the community.">
+<meta property="og:description" content="Custom Discord bots, server management, Minecraft tooling and creator marketing. ALPvP.net · CloudMC · Sponsify. DM tanishk.irl for a fixed quote.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Tanishk Bhardwaj — Discord Bot Developer &amp; Network Manager">
+<meta name="twitter:description" content="Custom Discord bots, server ops, Minecraft tooling and creator marketing. DM tanishk.irl.">
+<meta property="og:image" content="https://tanishk.runs-on.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tanishk Bhardwaj — I build the bot. I run the server. You grow the community.">
+<meta name="twitter:image" content="https://tanishk.runs-on.dev/og.png">
+<link rel="canonical" href="https://tanishk.runs-on.dev/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232a44ff'/%3E%3Cpath d='M9 11h14M16 11v12.5' stroke='%23ffffff' stroke-width='3.6' stroke-linecap='square'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Geist:wght@400..800&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Person","name":"Tanishk Bhardwaj","alternateName":"T07","jobTitle":"Discord Bot Developer, Network & Staff Manager","email":"mailto:workwithtanishkbhardwaj@gmail.com","knowsAbout":["Discord bots","discord.py","Python","SQLite","Minecraft servers","Paper","Skript","Network management","Staff management","Community marketing"],"description":"Discord bot developer and network manager. Network & Staff Manager at ALPvP.net, managing everything in-game and on Discord, and builder of its custom bot. Owner of CloudMC, marketing manager at Sponsify."},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How much does a bot cost?","acceptedAnswer":{"@type":"Answer","text":"Depends on scope. A focused feature or a ticket system is a smaller job; a full multi-module bot like ALPvP's is a bigger project. DM tanishk.irl with what you need and you'll get a fixed quote, no obligation."}},
+{"@type":"Question","name":"How long will it take?","acceptedAnswer":{"@type":"Answer","text":"Smaller features and server setups can go live in days. Full bots get a realistic deadline before I start."}},
+{"@type":"Question","name":"Do you work with smaller servers?","acceptedAnswer":{"@type":"Answer","text":"Yes. I've worked with 100+ Discord servers, from fresh launches to a 40,000-member community."}},
+{"@type":"Question","name":"How do I start?","acceptedAnswer":{"@type":"Answer","text":"Copy my Discord (tanishk.irl) and send a DM with what you need. If I'm not the right fit, I'll tell you straight."}}
+]}
+]}
+</script>
 <style>
+/* ==========================================================================
+   Tanishk Bhardwaj · portfolio 2026/27
+   Hand-built. Plain HTML, CSS and JS. No framework, no template.
+   ========================================================================== */
 :root{
-  --ink:#0d0d10;
-  --ink-2:#141419;
-  --ink-3:#1b1b22;
-  --paper:#f4f1ea;
-  --paper-2:#ece7db;
-  --mute:#a3a3ad;
-  --mute-on-paper:#66635c;
-  --line:rgba(244,241,234,.14);
-  --line-dark:rgba(13,13,16,.16);
-  --accent:#ff4d00;
-  --accent-soft:rgba(255,77,0,.14);
-  --green:#3ddc97;
-  --disp:"Inter Tight",system-ui,sans-serif;
-  --body:"Inter",system-ui,sans-serif;
-  --mono:"JetBrains Mono",ui-monospace,monospace;
-  --serif:"Instrument Serif",Georgia,serif;
+  /* Mineral & Cobalt — three flat inks, nothing else */
+  --paper:#edf0eb; --paper-2:#e2e8e1;
+  --ink:#0b0f0d; --ink-2:#131916; --ink-3:#1b231f;
+  --tx:#0d1210; --tx-2:#3d4842; --tx-3:#66726b;
+  --bone:#edf0eb; --d-tx:#f1f4ef; --d-2:#b3bfb8; --d-3:#7e8b84;
+  --acc:#2a44ff; --acc-hi:#93a5ff; --acc-deep:#1c31d8;
+  --green:#12a35b; --green-hi:#6fe39b;
+  --line:rgba(11,15,13,.15); --line-strong:rgba(11,15,13,.34); --line-soft:rgba(11,15,13,.085);
+  --d-line:rgba(241,244,239,.17); --d-line-soft:rgba(241,244,239,.09);
+  --disp:'Archivo',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --body:'Geist',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'Geist Mono',ui-monospace,'Cascadia Mono',Consolas,monospace;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --pad:clamp(20px,4vw,56px); --nh:72px;
+  --dots:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26'%3E%3Ccircle cx='1.5' cy='1.5' r='1' fill='%230b0f0d' fill-opacity='.11'/%3E%3C/svg%3E");
 }
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:5rem}
-body{
-  margin:0;background:var(--ink);color:var(--paper);
-  font:400 1.0625rem/1.65 var(--body);
-  -webkit-font-smoothing:antialiased;overflow-x:hidden;
-}
-::selection{background:var(--accent);color:#fff}
-a{color:inherit}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
-h1,h2,h3{font-family:var(--disp);font-weight:700;letter-spacing:-.03em;line-height:.98;margin:0}
-p{margin:0 0 1rem}
-.wrap{max-width:1280px;margin:0 auto;padding:0 1.5rem}
-.mono-label{
-  font:500 .72rem var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--accent);
-  display:flex;align-items:center;gap:.9rem;margin-bottom:1.4rem;
-}
-.mono-label::before{content:"";width:2rem;height:1px;background:var(--accent)}
-.mono-label.on-paper{color:#c23a00}
-.serif-it{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:0;text-transform:none}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nh) + 18px);scrollbar-color:#a9b3ac var(--paper)}
+body{margin:0;background:var(--paper);color:var(--tx);font:400 16.5px/1.62 var(--body);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure{margin:0;padding:0}
+ul{list-style:none}
+i,em{font-style:normal}
+::selection{background:var(--acc);color:#fff}
+:focus-visible{outline:2px solid var(--acc-deep);outline-offset:4px;border-radius:3px}
+svg{display:block}
+.wrap{max-width:1280px;margin:0 auto;padding-inline:var(--pad)}
+.sq{width:10px;height:10px;background:var(--acc);flex:none}
+.progress{position:fixed;left:0;top:0;z-index:300;width:100%;height:2px;background:var(--acc);transform:scaleX(0);transform-origin:0 50%;will-change:transform;pointer-events:none}
+.skip{position:absolute;left:-9999px;top:0;z-index:999;background:var(--ink);color:var(--paper);padding:10px 16px;font-weight:600}
+.skip:focus{left:12px;top:12px}
 
-/* ---------- Nav ---------- */
-.nav{
-  position:fixed;inset:0 0 auto 0;z-index:80;
-  transition:background .35s,border-color .35s,backdrop-filter .35s;
-  border-bottom:1px solid transparent;
-}
-.nav.sc{background:rgba(13,13,16,.82);backdrop-filter:blur(14px);border-bottom-color:var(--line)}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:4.4rem;gap:1rem}
-.logo{display:flex;align-items:baseline;gap:.7rem;text-decoration:none}
-.logo b{font:800 1.35rem var(--disp);letter-spacing:-.02em}
-.logo b sup{font-size:.55rem;color:var(--accent)}
-.logo span{font:500 .78rem var(--mono);color:var(--mute);letter-spacing:.06em}
-.nav-links{display:flex;gap:2.1rem;list-style:none;margin:0;padding:0}
-.nav-links a{
-  text-decoration:none;font:600 .8rem var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);
-  transition:color .2s;position:relative;padding:.3rem 0;
-}
-.nav-links a::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:1px;background:var(--accent);transform:scaleX(0);transform-origin:right;transition:transform .3s}
-.nav-links a:hover{color:var(--paper)}
-.nav-links a:hover::after{transform:scaleX(1);transform-origin:left}
-.nav-clock{font:500 .75rem var(--mono);color:var(--mute);letter-spacing:.08em}
-.nav-clock b{color:var(--paper);font-weight:500}
-.btn{
-  display:inline-flex;align-items:center;gap:.55rem;padding:.85rem 1.6rem;border-radius:99px;
-  font:600 .92rem var(--body);text-decoration:none;border:1px solid var(--paper);background:none;color:var(--paper);
-  cursor:pointer;transition:background .25s,color .25s,border-color .25s,transform .2s;
-}
-.btn:hover{background:var(--paper);color:var(--ink)}
-.btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}
-.btn.pri:hover{background:#fff;border-color:#fff;color:var(--ink)}
-.btn.sm{padding:.55rem 1.15rem;font-size:.8rem}
-.btn .arr{transition:transform .25s}
-.btn:hover .arr{transform:translateX(3px)}
+/* ============ BUTTONS & LINKS ============ */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 22px;border-radius:8px;font:600 15px/1 var(--body);letter-spacing:.002em;white-space:nowrap;transition:background .2s,color .2s,border-color .2s,transform .12s}
+.btn svg{width:17px;height:17px;flex:none}
+.btn:active{transform:translateY(1px)}
+.btn-ink{background:var(--ink);color:var(--paper)}
+.btn-ink:hover{background:var(--acc)}
+.btn-line{border:1.5px solid var(--line-strong);color:var(--ink)}
+.btn-line:hover{border-color:var(--ink);background:rgba(11,15,13,.05)}
+.btn-lg{padding:17px 26px;font-size:15.5px}
+.btn-sm{padding:10px 15px;font-size:13.5px;border-radius:7px}
+.tlink{display:inline-flex;align-items:center;gap:8px;font:600 15px/1.25 var(--body);color:var(--acc-deep);padding-bottom:3px;border-bottom:1.5px solid currentColor;transition:gap .25s var(--ease),color .2s}
+.tlink:hover{gap:12px;color:var(--ink)}
+.tlink svg{width:16px;height:16px;flex:none}
+.dark .tlink{color:var(--acc-hi)}
+.dark .tlink:hover{color:var(--d-tx)}
 
-/* ---------- Hero ---------- */
-.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;overflow:hidden;padding:6.8rem 0 0}
-#webgl{position:absolute;inset:0;width:100%;height:100%;display:block}
-.hero-fade{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(13,13,16,.55),transparent 32%,transparent 62%,var(--ink));pointer-events:none}
-.hero-grid-bg{
-  position:absolute;inset:0;pointer-events:none;opacity:.5;
-  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
-  background-size:88px 88px;
-  -webkit-mask-image:radial-gradient(ellipse 90% 70% at 50% 30%,#000 0%,transparent 75%);
-  mask-image:radial-gradient(ellipse 90% 70% at 50% 30%,#000 0%,transparent 75%);
-}
-.hero .wrap{position:relative;z-index:2;width:100%}
-.hero-top{
-  display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
-  font:500 .72rem var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mute);
-  border-bottom:1px solid var(--line);padding-bottom:1rem;margin-bottom:1.7rem;
-}
-.status-dot{display:inline-block;width:.5rem;height:.5rem;border-radius:50%;background:var(--green);margin-right:.5rem;animation:pulse 2s infinite;vertical-align:1px}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(61,220,151,.55)}100%{box-shadow:0 0 0 .65rem rgba(61,220,151,0)}}
-.hero h1{font-size:clamp(2.7rem,9vw,8.2rem);font-weight:800;text-transform:uppercase;line-height:.92}
-.hero h1 .line2{display:flex;align-items:baseline;gap:.06em;flex-wrap:wrap}
-.hero h1 .outline{color:transparent;-webkit-text-stroke:2px var(--paper)}
-.hero h1 .dot{color:var(--accent);-webkit-text-stroke:0}
-.hero-sub{max-width:34rem;font-size:clamp(1.05rem,1.7vw,1.25rem);color:#d8d5cc;margin:1.5rem 0 0;line-height:1.55}
-.hero-sub .serif-it{font-size:1.25em;color:var(--paper)}
-.hero-proof{display:flex;flex-wrap:wrap;gap:.6rem .5rem;margin:1.3rem 0 1.7rem}
-.proof-chip{
-  font:500 .78rem var(--mono);letter-spacing:.04em;color:var(--paper);
-  border:1px solid var(--line);border-radius:99px;padding:.45rem .95rem;background:rgba(20,20,25,.55);backdrop-filter:blur(6px);
-}
-.proof-chip b{color:var(--accent);font-weight:700}
-.hero-ctas{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center}
+/* ============ NAV ============ */
+.nav{position:fixed;inset:0 0 auto 0;z-index:100;border-bottom:1px solid transparent;transition:background .3s,border-color .3s}
+.nav.scrolled{background:rgba(237,240,235,.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom-color:var(--line)}
+.nav-in{height:var(--nh);display:flex;align-items:center;gap:28px}
+.brand{display:inline-flex;align-items:center;gap:10px;flex:none}
+.brand-mark{width:11px;height:11px;background:var(--acc);transition:transform .4s var(--ease)}
+.brand:hover .brand-mark{transform:rotate(90deg)}
+.brand-txt{font:700 17px/1 var(--disp);font-stretch:100%;letter-spacing:-.02em;color:var(--ink)}
+.brand-txt span{font-weight:500;color:var(--tx-3);margin-left:4px}
+.nav-links{display:flex;align-items:center;margin-left:auto;gap:30px}
+.nav-links a{position:relative;font:500 14.5px/1 var(--body);color:var(--tx-2);padding:6px 0;transition:color .2s}
+.nav-links a::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1.5px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+.nav-links a:hover{color:var(--ink)}
+.nav-links a:hover::after{transform:scaleX(1)}
+.nav-right{display:flex;align-items:center;gap:18px;flex:none}
+.nav-status{display:inline-flex;align-items:center;gap:8px;font:500 10.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--tx-2);white-space:nowrap}
+.nav-status i{width:6px;height:6px;border-radius:50%;background:var(--green)}
+.menu-btn{display:none;width:40px;height:40px;border:1.5px solid var(--line-strong);border-radius:8px;position:relative;flex:none}
+.menu-btn span{position:absolute;left:10px;right:10px;height:1.8px;background:var(--ink);transition:transform .3s var(--ease),top .3s var(--ease)}
+.menu-btn span:nth-child(1){top:15px}
+.menu-btn span:nth-child(2){top:22px}
+.nav.open .menu-btn span:nth-child(1){top:19px;transform:rotate(45deg)}
+.nav.open .menu-btn span:nth-child(2){top:19px;transform:rotate(-45deg)}
 
-/* 3D hero scene */
-.hero-stage{position:relative;z-index:2;display:flex;justify-content:center;align-items:flex-start;margin-top:2rem;perspective:1400px;min-height:250px}
-.scene3d{position:relative;width:min(680px,92vw);height:260px;transform-style:preserve-3d;will-change:transform}
-.panel3d{
-  position:absolute;border-radius:16px;border:1px solid var(--line);
-  background:linear-gradient(160deg,#1c1c24,#121218);
-  box-shadow:0 40px 80px -30px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.07);
-  overflow:hidden;
-}
-.panel-main{width:min(520px,86vw);left:50%;top:14px;transform:translateX(-50%) translateZ(40px)}
-.panel-win{display:flex;align-items:center;gap:.45rem;padding:.65rem .9rem;border-bottom:1px solid var(--line);font:500 .68rem var(--mono);color:var(--mute);letter-spacing:.08em}
-.wdot{width:.55rem;height:.55rem;border-radius:50%}
-.panel-body{padding:1rem 1.15rem 1.2rem;font:400 .8rem/1.85 var(--mono)}
-.panel-body .cmd{color:var(--paper)}
-.panel-body .cmd::before{content:"› ";color:var(--accent)}
-.panel-body .ok{color:var(--green)}
-.panel-body .dim{color:var(--mute)}
-.panel-body .caret{display:inline-block;width:.5rem;height:.95em;background:var(--accent);vertical-align:-2px;animation:blink 1s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
-.panel-float{width:210px;padding:.85rem 1rem;backdrop-filter:blur(8px)}
-.panel-ammo{left:0;top:0;transform:translateZ(110px) rotate(-4deg)}
-.panel-queue{right:0;top:52px;transform:translateZ(80px) rotate(3deg)}
-.panel-up{width:200px;right:56px;bottom:-6px;transform:translateZ(140px) rotate(-2deg)}
-.pf-title{font:700 .62rem var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-bottom:.55rem;display:flex;justify-content:space-between;align-items:center}
-.pf-title .live{color:var(--green)}
-.queue-row{display:flex;justify-content:space-between;font:500 .74rem var(--mono);padding:.28rem 0;border-bottom:1px dashed rgba(244,241,234,.12);color:#d8d5cc}
-.queue-row:last-child{border-bottom:0}
-.queue-row .n{color:var(--accent)}
-.big-stat{font:800 1.9rem/1 var(--disp);letter-spacing:-.03em}
-.big-stat small{font-size:.95rem;color:var(--accent)}
-.scroll-hint{
-  position:relative;z-index:2;text-align:center;padding:1.6rem 0 1.4rem;
-  font:500 .68rem var(--mono);letter-spacing:.3em;text-transform:uppercase;color:var(--mute);
-}
-.scroll-hint::after{content:"";display:block;width:1px;height:34px;margin:.7rem auto 0;background:linear-gradient(var(--accent),transparent)}
+/* ============ HERO ============ */
+.hero{position:relative;padding:clamp(118px,13.5vh,156px) 0 clamp(48px,6vh,72px);overflow:clip;background:var(--paper) var(--dots) 0 0/26px 26px}
+.hero > .wrap{position:relative;z-index:2}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:120px;background:linear-gradient(to bottom,rgba(237,240,235,0),var(--paper));pointer-events:none;z-index:1}
+.kicker{display:inline-flex;align-items:center;gap:9px;font:500 12px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--tx-2)}
+.kicker .sq{width:8px;height:8px;align-self:flex-start;margin-top:4px}
+.hero-title{margin-top:26px;font:850 clamp(2.5rem,6.7vw,5.65rem)/.93 var(--disp);font-stretch:100%;letter-spacing:-.045em;color:var(--ink)}
+.hl{display:block;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
+.hl > span{display:inline-block;transform:translateY(110%);animation:lineUp .95s var(--ease) forwards}
+.hl:nth-child(1) > span{animation-delay:.1s}
+.hl:nth-child(2) > span{animation-delay:.2s}
+.hl:nth-child(3) > span{animation-delay:.3s}
+.hl .acc{color:var(--acc-deep)}
+@keyframes lineUp{to{transform:translateY(0)}}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);gap:clamp(30px,4.2vw,64px);align-items:center;margin-top:clamp(30px,3.6vw,44px)}
+.hero-copy{max-width:55ch;min-width:0}
+.hero-sub{font-size:clamp(1.02rem,1.2vw,1.15rem);line-height:1.7;color:var(--tx-2)}
+.hero-sub strong{color:var(--ink);font-weight:600}
+.hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:28px}
+.hero-note{margin-top:18px;font:450 13.5px/1.6 var(--body);color:var(--tx-3)}
+.hero-note a{color:var(--ink);border-bottom:1px solid var(--line-strong);padding-bottom:1px;transition:border-color .2s}
+.hero-note a:hover{border-color:var(--ink)}
+.anim{opacity:0;animation:rise .8s var(--ease) forwards}
+.a1{animation-delay:.02s}.a4{animation-delay:.5s}.a5{animation-delay:.62s}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.hero-side{position:absolute;right:22px;top:47%;writing-mode:vertical-rl;font:500 10.5px/1 var(--mono);letter-spacing:.24em;text-transform:uppercase;color:var(--tx-3);display:flex;align-items:center;gap:14px}
+.hero-side::before{content:"";width:1px;height:56px;background:var(--line-strong)}
 
-/* marquee */
-.marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:.95rem 0;background:var(--ink-2)}
-.marquee-track{display:inline-flex;white-space:nowrap;animation:mq 34s linear infinite;font:600 .8rem var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
-.marquee-track span{padding:0 1.4rem}
-.marquee-track .a{color:var(--accent)}
-@keyframes mq{to{transform:translateX(-50%)}}
+/* ============ HERO CODE PANEL ============ */
+.hero-deck{min-width:0}
+.code-wrap{position:relative;min-width:0;margin-right:10px;margin-bottom:10px}
+.code{position:relative;background:#0b100e;color:#d3dad5;border-radius:12px;overflow:hidden;font:400 12.8px/1.7 var(--mono);box-shadow:10px 10px 0 var(--acc)}
+.code-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 16px;border-bottom:1px solid rgba(241,244,239,.1);font-size:11.5px;color:#7d8883;white-space:nowrap}
+.code-top .file{color:#cfd8d2;overflow:hidden;text-overflow:ellipsis}
+.code-top .file b{color:var(--acc-hi);font-weight:500}
+.code pre{margin:0;padding:16px 18px 14px;overflow-x:auto;white-space:pre;font:inherit;scrollbar-width:thin}
+.code-foot{display:flex;align-items:center;gap:10px;padding:10px 16px;border-top:1px solid rgba(241,244,239,.1);font-size:11.5px;color:#96a19b;min-width:0}
+.code-foot .tag{color:var(--green-hi);flex:none}
+.code-foot .msg{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.code-foot .msg.in{animation:tickIn .4s var(--ease)}
+@keyframes tickIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.tk{color:#8ea2ff}.ts{color:#9fe0b4}.tc{color:#5e6b65}.tf{color:#e8edf8}.tn{color:#ffcf7a}
+/* ============ STATS ============ */
+.stats{padding:clamp(34px,4vw,52px) 0 clamp(56px,7vw,84px)}
+.stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1.5px solid var(--ink)}
+.stat{padding:20px clamp(16px,2.2vw,30px) 0 0;min-width:0}
+.stat + .stat{padding-left:clamp(16px,2.2vw,30px);border-left:1px solid var(--line)}
+.stat-n{display:flex;align-items:baseline;font:800 clamp(2.7rem,4.4vw,4rem)/.9 var(--disp);font-stretch:100%;letter-spacing:-.045em;color:var(--ink)}
+.stat-n b{font-weight:800}
+.stat-n i{color:var(--acc-deep);margin-left:2px;font-weight:800}
+.stat-l{margin-top:14px;font:600 12px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
+.stat-d{margin-top:6px;font-size:14px;line-height:1.55;color:var(--tx-2);max-width:27ch}
 
-/* ---------- Generic sections ---------- */
-.sec{padding:7.5rem 0;position:relative}
-.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;flex-wrap:wrap;margin-bottom:3.2rem}
-.sec-head h2{font-size:clamp(2.2rem,5.2vw,4.1rem);max-width:15ch}
-.sec-head h2 .serif-it{font-size:1.08em;color:var(--accent)}
-.sec-head p.side{color:var(--mute);max-width:38ch;margin:0}
-.on-paper-sec{background:var(--paper);color:var(--ink)}
-.on-paper-sec .sec-head p.side{color:var(--mute-on-paper)}
+/* ============ SHARED HEADINGS ============ */
+.display{font:800 clamp(2.2rem,4.4vw,3.9rem)/1.0 var(--disp);font-stretch:100%;letter-spacing:-.038em;color:var(--ink);text-wrap:balance}
+.lead{font-size:16.5px;line-height:1.7;color:var(--tx-2);max-width:46ch}
+.eyebrow{display:flex;align-items:center;gap:10px;font:500 11.5px/1.3 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--tx-3)}
+.eyebrow::before{content:"";width:22px;height:2px;background:var(--acc);flex:none}
+.dark .eyebrow{color:var(--d-3)}
+.sec-head{margin-bottom:clamp(36px,4.6vw,56px)}
+.sec-head .eyebrow{margin-bottom:22px}
+.sec-head-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(22px,5vw,80px);align-items:end}
+.sec-head-grid .lead{padding-bottom:4px}
 
-/* stats */
-.stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-bottom:4.5rem;background:var(--ink-2)}
-.stat{padding:2rem 1.4rem 1.8rem;border-right:1px solid var(--line)}
-.stat:last-child{border-right:0}
-.stat b{display:block;font:800 clamp(2.3rem,4.5vw,3.6rem)/1 var(--disp);letter-spacing:-.03em}
-.stat b em{font-style:normal;color:var(--accent)}
-.stat span{display:block;margin-top:.6rem;color:var(--mute);font-size:.92rem;line-height:1.45}
+/* ============ SERVICES ============ */
+.svc{padding:clamp(70px,8vw,104px) 0 clamp(72px,8vw,100px)}
+.svc-grid{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:clamp(32px,5vw,72px);align-items:start}
+.svc-aside{position:sticky;top:calc(var(--nh) + 34px);min-width:0}
+.svc-aside .display{margin-top:20px;font-size:clamp(2.05rem,3.45vw,3.2rem)}
+.svc-aside .lead{margin-top:20px}
+.svc-aside .tlink{margin-top:24px}
+.svc-list{border-bottom:1px solid var(--line);min-width:0}
+.svc-row{display:grid;grid-template-columns:40px minmax(0,1fr) 30px;gap:4px 16px;align-items:start;padding:24px 14px;margin:0 -14px;border-top:1px solid var(--line);transition:background .2s}
+.svc-row:hover{background:rgba(11,15,13,.05)}
+.svc-n{padding-top:7px;font:500 11.5px/1 var(--mono);letter-spacing:.06em;color:var(--acc-deep)}
+.svc-t{min-width:0}
+.svc-t h3{font:700 clamp(1.35rem,1.9vw,1.65rem)/1.15 var(--disp);letter-spacing:-.025em;color:var(--ink)}
+.svc-d{grid-column:2 / 3;min-width:0}
+.svc-d p{margin-top:7px;font-size:15px;line-height:1.65;color:var(--tx-2);max-width:54ch}
+.svc-tags{display:flex;flex-wrap:wrap;gap:2px 0;margin-top:11px;font:400 11.5px/1.5 var(--mono);color:var(--tx-3)}
+.svc-tags span:not(:last-child)::after{content:"·";margin-left:7px;color:var(--tx-3)}
+.svc-arr{justify-self:end;width:28px;height:28px;border:1.5px solid var(--line-strong);border-radius:50%;display:grid;place-items:center;color:var(--ink);margin-top:2px;transition:background .2s,color .2s,border-color .2s,transform .3s var(--ease)}
+.svc-arr svg{width:13px;height:13px}
+.svc-row:hover .svc-arr{background:var(--ink);border-color:var(--ink);color:var(--paper);transform:rotate(45deg)}
 
-/* why cards */
-.grid4{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem;perspective:1200px}
-.rs{
-  background:var(--ink-2);border:1px solid var(--line);border-radius:18px;padding:2rem;position:relative;
-  transform-style:preserve-3d;transition:border-color .3s;overflow:hidden;
-}
-.rs:hover{border-color:rgba(255,77,0,.55)}
-.rs .n{font:500 .75rem var(--mono);color:var(--accent);letter-spacing:.14em}
-.rs h3{font-size:1.55rem;margin:.9rem 0 .6rem;transform:translateZ(30px)}
-.rs p{color:var(--mute);margin:0;transform:translateZ(20px)}
-.glare{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;
-  background:radial-gradient(420px circle at var(--gx,50%) var(--gy,50%),rgba(255,77,0,.13),transparent 65%)}
-.rs:hover .glare,.tilt:hover .glare{opacity:1}
+/* ============ WORK (dark band) ============ */
+.work{background:var(--ink);color:var(--d-2);padding:clamp(76px,9vw,112px) 0 clamp(76px,9vw,108px)}
+.work .display{color:var(--d-tx)}
+.work .lead{color:var(--d-3)}
+.case{position:relative;padding-top:clamp(26px,3vw,36px);border-top:1px solid var(--d-line);min-width:0}
+.case + .case{margin-top:clamp(56px,7vw,88px)}
+.case-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;font:500 11.5px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--d-3)}
+.tag{display:inline-flex;align-items:center;gap:7px;padding:5px 9px;border-radius:5px;font:600 10.5px/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;white-space:nowrap}
+.tag-live{background:rgba(111,227,155,.12);color:#6fe39b}
+.tag-live::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
+.tag-solid{background:var(--acc);color:var(--ink)}
+.tag-line{border:1px solid var(--d-line);color:var(--d-2);transition:border-color .2s,color .2s}
+a.tag-line:hover{border-color:var(--d-tx);color:var(--d-tx)}
+a.tag-line svg{width:11px;height:11px}
+.case-title{display:flex;align-items:center;gap:16px;margin-top:16px;font:800 clamp(2.7rem,5.4vw,4.8rem)/.95 var(--disp);font-stretch:100%;letter-spacing:-.042em;color:var(--d-tx)}
+.case-role{margin-top:10px;font:600 14.5px/1.5 var(--body);color:var(--acc-hi)}
+.case-body{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);margin-top:clamp(24px,3vw,36px);align-items:start}
+.case-copy{min-width:0}
+.case-copy p{font-size:15.8px;line-height:1.72;color:var(--d-2)}
+.case-copy p + p{margin-top:14px}
+.case-copy p.pull{margin-top:22px;padding-left:16px;border-left:3px solid var(--acc);font:600 clamp(1.1rem,1.45vw,1.3rem)/1.42 var(--disp);letter-spacing:-.015em;color:var(--d-tx)}
+.case-copy .tlink{margin-top:22px}
+.ledger{border-top:1px solid var(--d-line-soft);min-width:0}
+.ledger-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;padding-bottom:12px;font:500 11.5px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--d-3)}
+.ledger-top span:last-child{color:var(--acc-hi)}
+.ledger-row{display:grid;grid-template-columns:188px minmax(0,1fr);gap:20px;padding:14px 0;border-top:1px solid var(--d-line-soft)}
+.ledger-row dt{font:600 11.5px/1.62 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--d-tx)}
+.ledger-row dd{font-size:14.4px;line-height:1.66;color:#aab6af}
+.ledger-row dd b{color:var(--d-tx);font-weight:600}
 
-/* ---------- Work (horizontal on desktop) ---------- */
-.work-sec{background:var(--paper);color:var(--ink);overflow:hidden}
-.work-pin{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:6rem 0 4rem}
-.work-head{display:flex;justify-content:space-between;align-items:flex-end;gap:1.5rem;flex-wrap:wrap;margin-bottom:2.2rem;width:100%}
-.work-head h2{font-size:clamp(2.2rem,5.2vw,4.1rem)}
-.work-head h2 .serif-it{color:var(--accent)}
-.drag-hint{font:500 .72rem var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--mute-on-paper)}
-.track{display:flex;gap:1.4rem;padding:0 1.5rem;width:max-content;will-change:transform;perspective:1600px}
-.wcard{
-  width:min(84vw,560px);min-height:27.5rem;background:var(--ink);color:var(--paper);border-radius:22px;
-  padding:1.6rem;display:flex;flex-direction:column;position:relative;overflow:hidden;
-  transform-style:preserve-3d;box-shadow:0 30px 60px -30px rgba(13,13,16,.45);
-}
-.wcard.c-accent{background:var(--accent)}
-.wcard.c-3{background:var(--ink-3)}
-.wcard-top{display:flex;justify-content:space-between;align-items:flex-start;transform:translateZ(40px)}
-.wcard .num{font:800 2.6rem/1 var(--disp);color:var(--accent)}
-.c-accent .num{color:#fff}
-.tag{font:500 .66rem var(--mono);letter-spacing:.14em;text-transform:uppercase;border:1px solid rgba(244,241,234,.35);border-radius:99px;padding:.3rem .8rem}
-.wviz{
-  margin:1.4rem 0 1.2rem;border:1px solid var(--line);border-radius:14px;background:rgba(0,0,0,.28);
-  padding:1rem 1.1rem;font:400 .78rem/1.8 var(--mono);transform:translateZ(55px);min-height:118px;
-}
-.wviz .ok{color:var(--green)} .wviz .dim{color:var(--mute)} .wviz .acc{color:var(--accent)} .wviz .w{color:var(--paper)}
-.c-accent .wviz .acc{color:#ffd9c2}
-.c-accent .wviz .ok{color:#8affc0}
-.c-accent .wviz .dim{color:rgba(255,255,255,.65)}
-.wcard h3{font-size:clamp(1.7rem,3vw,2.3rem);transform:translateZ(35px)}
-.wcard .one{color:#c9c6bb;margin:.55rem 0 1.1rem;transform:translateZ(25px)}
-.wcard dl{margin:0;display:grid;grid-template-columns:4.6rem 1fr;gap:.55rem 1rem;font-size:.92rem;transform:translateZ(25px)}
-.wcard dt{font:700 .66rem var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--accent);padding-top:.3rem}
-.c-accent dt{color:#fff}
-.wcard dd{margin:0;color:#ddd9cd}
-.wcard .foot{margin-top:auto;padding-top:1.4rem;font:500 .72rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);transform:translateZ(30px)}
-.progress-track{height:2px;background:var(--line-dark);margin:2.4rem 1.5rem 0;border-radius:2px;overflow:hidden}
-.progress-fill{height:100%;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:left}
+/* ---- Sponsify ---- */
+.sp-logo{flex:none;width:clamp(44px,4.2vw,60px);height:auto;border-radius:11px}
+.spon .pull{max-width:27ch}
+.sp-roster{min-width:0}
+.sp-roster-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 14px;margin-bottom:12px}
+.sp-roster-head h4{font:700 1.15rem/1.2 var(--disp);letter-spacing:-.02em;color:var(--d-tx)}
+.sp-roster-head span{font:400 11px/1.5 var(--mono);letter-spacing:.04em;color:var(--d-3)}
+.sp-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.rc{display:flex;align-items:center;gap:12px;padding:11px 13px 11px 11px;border:1px solid var(--d-line);border-radius:11px;background:#121815;min-width:0;transition:transform .3s var(--ease),border-color .25s}
+.rc:hover{transform:translateY(-2px);border-color:rgba(241,244,239,.38)}
+.rc.light{background:var(--paper);border-color:var(--paper);color:var(--ink)}
+.rc.light:hover{border-color:var(--acc)}
+.rc-av{flex:none;width:46px;height:46px;border-radius:9px;object-fit:cover;background:#1d2622}
+.rc-who{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.rc-who b{font:700 16.5px/1.15 var(--disp);letter-spacing:-.015em;color:var(--d-tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rc-who span{font:400 11.5px/1.3 var(--mono);color:var(--d-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rc.light .rc-who b{color:var(--ink)}
+.rc.light .rc-who span{color:var(--tx-3)}
+.rc-subs{flex:none;text-align:right;font:700 17px/1.05 var(--disp);letter-spacing:-.025em;color:var(--d-tx);font-variant-numeric:tabular-nums}
+.rc-subs span{display:block;margin-top:3px;font:500 9px/1.2 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--d-3)}
+.rc.light .rc-subs{color:var(--ink)}
+.rc.light .rc-subs span{color:var(--tx-3)}
+.sp-also{margin-top:14px;font-size:13.8px;line-height:1.6;color:var(--d-3)}
+.sp-also b{color:var(--d-tx);font-weight:600}
+.sp-figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(30px,3.6vw,42px);border-top:1px solid var(--d-line);border-bottom:1px solid var(--d-line)}
+.sp-fig{padding:20px 18px 18px 0;min-width:0}
+.sp-fig + .sp-fig{padding-left:20px;border-left:1px solid var(--d-line-soft)}
+.sp-n{display:flex;align-items:flex-start;line-height:.9}
+.sp-n b{font:800 clamp(2.2rem,3.3vw,2.9rem)/.9 var(--disp);font-stretch:100%;letter-spacing:-.04em;color:var(--d-tx);font-variant-numeric:tabular-nums}
+.sp-n i{font:800 clamp(1.4rem,2vw,1.8rem)/1 var(--disp);color:var(--acc-hi);margin-left:3px;padding-top:2px}
+.sp-fig > span{display:block;margin-top:10px;font:500 13px/1.45 var(--body);color:var(--d-2)}
+.sp-src{margin-top:10px;text-align:right;font:400 10.5px/1.5 var(--mono);letter-spacing:.05em;color:var(--d-3)}
+.sp-brands{margin-top:24px}
+.sp-brands-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin-bottom:12px}
+.sp-brands-head h4{font:700 1.1rem/1.2 var(--disp);letter-spacing:-.02em;color:var(--d-tx)}
+.sp-brands-head span{font-size:13px;line-height:1.5;color:var(--d-3)}
+.sp-brands ul{display:flex;flex-wrap:wrap;gap:9px}
+.sp-brand{display:inline-flex;align-items:center;gap:11px;padding:7px 15px 7px 7px;border:1px solid var(--d-line);border-radius:10px;transition:border-color .2s}
+.sp-brand:hover{border-color:rgba(241,244,239,.38)}
+.sp-brand-i{flex:none;width:38px;height:38px;border-radius:7px;overflow:hidden;background:var(--paper);display:block}
+.sp-brand-i img{display:block;width:100%;height:100%;object-fit:cover}
+.sp-brand.wide .sp-brand-i{width:82px}
+.sp-brand.wide .sp-brand-i img{object-fit:contain;padding:3px 5px}
+.sp-brand b{font:600 14.5px/1.2 var(--disp);letter-spacing:-.012em;color:var(--d-tx);white-space:nowrap}
 
-/* ---------- Experience ---------- */
-.exp-rows{border-top:1px solid var(--line)}
-.exp-row{
-  display:grid;grid-template-columns:15rem 1fr 1fr;gap:1.5rem;padding:2rem .4rem;
-  border-bottom:1px solid var(--line);align-items:start;transition:background .3s,padding-left .3s;
-}
-.exp-row:hover{background:var(--ink-2);padding-left:1.2rem}
-.exp-row .when{font:500 .75rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);padding-top:.35rem}
-.exp-row h3{font-size:1.5rem;margin-bottom:.35rem}
-.exp-row p{margin:0;color:var(--mute)}
-.exp-row ul{margin:0;padding-left:1.1rem;color:var(--mute);font-size:.95rem}
-.exp-row li{margin-bottom:.3rem}
-.exp-row li::marker{color:var(--accent)}
+/* ---- Smaller cases + workbench ---- */
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,4.4vw,60px);margin-top:clamp(52px,6.6vw,84px)}
+.caso{padding-top:26px;border-top:1px solid var(--d-line);min-width:0}
+.caso h3{margin-top:14px;font:800 clamp(2rem,3.2vw,2.7rem)/1 var(--disp);font-stretch:100%;letter-spacing:-.035em;color:var(--d-tx)}
+.caso-role{margin-top:8px;font:600 13.5px/1.5 var(--body);color:var(--acc-hi)}
+.caso-desc{margin-top:14px;font-size:15.2px;line-height:1.7;color:var(--d-2)}
+.caso-desc b{color:var(--d-tx);font-weight:600}
+.ticks{display:flex;flex-direction:column;gap:8px;margin-top:18px}
+.ticks li{position:relative;padding-left:18px;font-size:14.4px;line-height:1.6;color:#b9c5be}
+.ticks li::before{content:"";position:absolute;left:0;top:.52em;width:6px;height:6px;background:var(--acc)}
+.ticks li b{color:var(--d-tx);font-weight:600}
+.hook{margin-top:20px;padding-top:12px;border-top:1px dashed var(--d-line);font:400 12px/1.9 var(--mono);color:#8f9c95;overflow-wrap:anywhere}
+.hook-h{display:flex;justify-content:space-between;gap:10px;margin-bottom:2px;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--d-3)}
+.hook .ok{color:#6fe39b}
+.hook .hk{color:var(--acc-hi)}
+.bench{margin-top:clamp(56px,7vw,88px);padding-top:26px;border-top:1px solid var(--d-line)}
+.bench-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 24px;margin-bottom:22px}
+.bench-head h3{font:700 clamp(1.35rem,2vw,1.6rem)/1.1 var(--disp);letter-spacing:-.025em;color:var(--d-tx)}
+.bench-head span{font:400 11px/1.5 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--d-3)}
+.bench-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,2.4vw,32px)}
+.bench-i{padding-top:14px;border-top:1px solid var(--d-line-soft);min-width:0}
+.bench-i .bn{font:500 11px/1 var(--mono);letter-spacing:.06em;color:var(--acc-hi)}
+.bench-i h4{margin-top:10px;font:700 1.16rem/1.2 var(--disp);letter-spacing:-.02em;color:var(--d-tx)}
+.bench-i p{margin-top:8px;font-size:14px;line-height:1.62;color:var(--d-2)}
+.bench-i .bs{display:block;margin-top:11px;font:400 10.5px/1.5 var(--mono);letter-spacing:.05em;color:var(--d-3)}
 
-/* ---------- Process ---------- */
-.proc{background:var(--ink-2)}
-.steps{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:1.6rem;padding-top:2.2rem;perspective:1000px}
-.steps::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--line)}
-.steps .fill{position:absolute;left:0;top:0;height:1px;width:100%;background:var(--accent);transform:scaleX(var(--pr,0));transform-origin:left}
-.step{transform-style:preserve-3d}
-.step .b{font:800 2.2rem/1 var(--disp);color:transparent;-webkit-text-stroke:1.5px var(--accent)}
-.step h3{font-size:1.35rem;margin:.9rem 0 .5rem}
-.step p{margin:0;color:var(--mute);font-size:.96rem}
+/* ---- Discord ticket-panel mockup (ALPvP case) ---- */
+.dc{margin-top:22px;border-radius:12px;overflow:hidden;background:#313338;color:#dbdee1;border:1px solid rgba(241,244,239,.13);box-shadow:0 28px 54px -30px rgba(0,0,0,.85);font-family:var(--body);font-size:13px;line-height:1.5}
+.dc-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 14px;background:#2b2d31;font:500 11px/1.3 var(--mono);color:#949ba4;border-bottom:1px solid #1e1f22}
+.dc-top b{color:var(--acc-hi);font-weight:600}
+.dc-top span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dc-body{display:flex;gap:12px;padding:14px 14px 15px}
+.dc-av{flex:none;width:38px;height:38px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font:800 17px/1 var(--disp);letter-spacing:-.03em}
+.dc-main{min-width:0;flex:1}
+.dc-who{display:flex;flex-wrap:wrap;align-items:center;gap:5px 6px;line-height:1.2}
+.dc-who b{font:600 14.5px/1.2 var(--body);color:#f2f3f5}
+.dc-bot{font:700 9px/1 var(--body);letter-spacing:.04em;background:#5865f2;color:#fff;border-radius:3px;padding:2.5px 4.5px;text-transform:uppercase}
+.dc-time{font:400 11px/1.2 var(--body);color:#949ba4}
+.dc-embed{margin-top:7px;padding:11px 13px;border-left:4px solid var(--acc);border-radius:4px;background:#2b2d31;max-width:100%}
+.case-copy .dc-embed b{display:block;font:700 14px/1.35 var(--body);color:#fff}
+.case-copy .dc-embed p{margin-top:4px;font:400 13px/1.55 var(--body);color:#c9cdd3}
+.dc-embed span{display:block;margin-top:8px;font:400 11px/1.4 var(--body);color:#949ba4}
+.dc-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}
+.dc-btn{padding:7px 13px;border-radius:5px;background:#4e5058;color:#fff;font:600 12.5px/1 var(--body);white-space:nowrap}
+.dc-btn.pri{background:#5865f2}
+.dc-foot{display:flex;align-items:center;gap:8px;padding:9px 14px;background:#2b2d31;border-top:1px solid #1e1f22;font:400 11px/1.4 var(--mono);color:#949ba4}
+.dc-foot i{width:6px;height:6px;border-radius:50%;background:#23a55a;flex:none}
 
-/* ---------- Services ---------- */
-.svc-list{border-top:1px solid var(--line)}
-.svc-list a{
-  position:relative;display:grid;grid-template-columns:4rem 1.1fr 1fr 2rem;gap:1.2rem;align-items:center;
-  padding:1.7rem .6rem;border-bottom:1px solid var(--line);text-decoration:none;overflow:hidden;
-}
-.svc-list a::before{content:"";position:absolute;inset:0;background:var(--paper);transform:translateY(101%);transition:transform .45s cubic-bezier(.7,0,.2,1)}
-.svc-list a:hover::before{transform:none}
-.svc-list a>*{position:relative;transition:color .3s,transform .3s}
-.svc-list a:hover>*{color:var(--ink)}
-.svc-list a:hover .arr-s{transform:translateX(5px)}
-.svc-list .n{font:500 .8rem var(--mono);color:var(--accent)}
-.svc-list h3{font-size:clamp(1.3rem,2.8vw,2rem)}
-.svc-list p{margin:0;color:var(--mute)}
-.svc-list .arr-s{font-size:1.3rem;color:var(--accent);text-align:right}
+/* ============ PROCESS ============ */
+.proc{padding:clamp(76px,9vw,112px) 0 clamp(28px,3.6vw,44px)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,2.8vw,40px)}
+.step{padding-top:18px;border-top:1.5px solid var(--ink);min-width:0}
+.step-n{display:block;margin-bottom:18px;font:800 clamp(2rem,3.2vw,2.8rem)/1 var(--disp);font-stretch:100%;letter-spacing:-.04em;color:var(--acc-deep)}
+.step h3{font:700 clamp(1.15rem,1.45vw,1.3rem)/1.22 var(--disp);letter-spacing:-.018em;color:var(--ink);margin-bottom:8px}
+.step p{font-size:14.8px;line-height:1.68;color:var(--tx-2)}
+.promise{display:flex;flex-wrap:wrap;align-items:center;gap:10px clamp(18px,2.8vw,36px);margin-top:clamp(40px,5vw,60px);padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.promise span{display:inline-flex;align-items:center;gap:9px;font:500 13.5px/1.4 var(--body);color:var(--ink)}
+.promise span::before{content:"";width:7px;height:7px;background:var(--acc);flex:none}
+.promise span:last-child{color:var(--tx-2)}
 
-/* ---------- FAQ ---------- */
-.faq-sec{background:var(--ink-2)}
-.q{border-top:1px solid var(--line)}
-.q:last-child{border-bottom:1px solid var(--line)}
-.q button{
-  all:unset;box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;gap:1rem;width:100%;
-  padding:1.6rem .3rem;cursor:pointer;font:600 clamp(1.05rem,2.2vw,1.4rem) var(--disp);letter-spacing:-.01em;
-}
-.q button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
-.q .pm{font:400 1.7rem var(--disp);color:var(--accent);transition:transform .35s;flex:none}
-.q.open .pm{transform:rotate(45deg)}
-.qa{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.8,.2,1)}
-.q.open .qa{grid-template-rows:1fr}
-.qa>div{overflow:hidden}
-.qa p{color:var(--mute);max-width:64ch;padding:0 .3rem 1.6rem;margin:0}
-.qa p b{color:var(--paper)}
+/* ============ FAQ ============ */
+.faq{padding:clamp(36px,4.6vw,56px) 0 clamp(80px,9vw,116px)}
+.faq-grid{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:clamp(28px,5vw,84px);align-items:start}
+.faq-left{position:sticky;top:calc(var(--nh) + 30px);min-width:0}
+.faq-left .display{margin-top:20px}
+.faq-left .lead{margin-top:18px}
+.faq-left .tlink{margin-top:22px}
+.faq-list{border-top:1.5px solid var(--ink);min-width:0}
+.faq-item{border-bottom:1px solid var(--line)}
+.faq-item summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:20px 0;cursor:pointer;font:700 clamp(1.04rem,1.35vw,1.18rem)/1.35 var(--disp);letter-spacing:-.015em;color:var(--ink);transition:color .2s}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary:hover{color:var(--acc-deep)}
+.fi{position:relative;flex:none;width:28px;height:28px;border:1.5px solid var(--line-strong);border-radius:50%;color:var(--ink);transition:transform .4s var(--ease),background .2s,color .2s,border-color .2s}
+.fi::before,.fi::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:1.6px;background:currentColor;transform:translate(-50%,-50%)}
+.fi::after{transform:translate(-50%,-50%) rotate(90deg)}
+.faq-item[open] .fi{background:var(--ink);border-color:var(--ink);color:var(--paper);transform:rotate(45deg)}
+.faq-a{padding:0 44px 22px 0;font-size:15px;line-height:1.72;color:var(--tx-2);max-width:62ch;animation:fadeUp .35s var(--ease)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}
 
-/* ---------- Contact ---------- */
-.contact{background:var(--paper);color:var(--ink);overflow:hidden}
-.contact h2{font-size:clamp(2.6rem,8.5vw,7.5rem);text-transform:uppercase}
-.contact h2 .serif-it{text-transform:none;color:var(--accent);font-size:1.05em}
-.contact .mono-label{color:#c23a00}
-.contact-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:3rem;margin-top:3rem;align-items:start}
-.contact p.lead{font-size:1.2rem;color:#3d3a33;max-width:44ch}
-.mail-link{
-  display:inline-block;font:800 clamp(1.05rem,2.6vw,1.8rem)/1.25 var(--disp);letter-spacing:-.02em;
-  text-decoration:none;border-bottom:3px solid var(--ink);padding-bottom:.15rem;word-break:break-all;
-  transition:color .25s,border-color .25s;
-}
-.mail-link:hover{color:var(--accent);border-color:var(--accent)}
-.contact-card{
-  border:1px solid var(--line-dark);border-radius:18px;padding:1.6rem;background:#fff;
-  transform-style:preserve-3d;box-shadow:0 24px 50px -28px rgba(13,13,16,.35);
-}
-.contact-card .t{font:500 .68rem var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--mute-on-paper);margin-bottom:1rem}
-.dc-row{display:flex;align-items:center;justify-content:space-between;gap:1rem;background:var(--ink);color:var(--paper);border-radius:12px;padding:1rem 1.1rem}
-.dc-row .u{font:700 1.05rem var(--mono)}
-.dc-row .u span{color:var(--mute);font-weight:400;font-size:.8rem;display:block}
-.copy-btn{
-  flex:none;border:1px solid rgba(244,241,234,.4);background:none;color:var(--paper);border-radius:99px;
-  font:600 .78rem var(--body);padding:.5rem 1rem;cursor:pointer;transition:background .25s,color .25s;
-}
-.copy-btn:hover{background:var(--accent);border-color:var(--accent);color:#fff}
-.toast{min-height:1.5rem;margin-top:.9rem;font:600 .88rem var(--body);color:#c23a00}
-.contact-alt{margin-top:1.2rem;font-size:.95rem;color:var(--mute-on-paper)}
-.contact-alt a{color:var(--ink);font-weight:600}
-footer{background:var(--ink);padding:2rem 0 2.6rem;color:var(--mute);font-size:.9rem;border-top:1px solid var(--line)}
-footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;align-items:center}
-footer a{text-decoration:none;color:var(--paper);font-weight:600}
-footer a:hover{color:var(--accent)}
-.foot-mono{font:500 .72rem var(--mono);letter-spacing:.14em;text-transform:uppercase}
+/* ============ FINAL CTA ============ */
+.cta{background:var(--acc);color:#fff;padding:clamp(72px,8.6vw,108px) 0}
+.cta .eyebrow{color:#fff;opacity:.9;margin-bottom:22px}
+.cta .eyebrow::before{background:#fff;opacity:1}
+.cta h2{font:850 clamp(2.5rem,5.8vw,5.1rem)/.96 var(--disp);font-stretch:100%;letter-spacing:-.045em;color:#fff;max-width:15ch;text-wrap:balance}
+.cta-grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:34px 48px;align-items:end;margin-top:clamp(30px,3.6vw,44px)}
+.cta-copy{min-width:0}
+.cta-copy p{font-size:clamp(1rem,1.25vw,1.12rem);line-height:1.62;font-weight:500;color:rgba(255,255,255,.9);max-width:52ch}
+.cta-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:24px}
+.cta .btn-ink{background:var(--ink);color:#fff}
+.cta .btn-ink:hover{background:#fff;color:var(--ink)}
+.cta-mail{font-weight:600;font-size:15px;color:#fff;border-bottom:1.5px solid rgba(255,255,255,.6);padding-bottom:3px;transition:border-color .2s;word-break:break-word}
+.cta-mail:hover{border-color:#fff}
+.book{flex:none;border:2px solid #fff;border-radius:12px;padding:16px 22px 15px;min-width:252px;background:var(--ink)}
+.book-k{display:block;font:600 10.5px/1 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+.book-big{display:block;margin-top:8px;font:800 30px/1 var(--disp);font-stretch:100%;letter-spacing:-.03em;color:#fff}
+.book-sub{display:block;margin-top:7px;font:600 13px/1.4 var(--body);color:rgba(255,255,255,.84)}
+.cta-small{margin-top:clamp(28px,3.6vw,40px);font:500 13.5px/1.6 var(--body);color:rgba(255,255,255,.82)}
 
-/* reveal defaults (JS enhances; no-JS still visible) */
-.js .rv{opacity:0;transform:translateY(34px)}
-.js .rv.in{opacity:1;transform:none;transition:opacity .8s ease,transform .9s cubic-bezier(.2,.9,.3,1);transition-delay:var(--d,0s)}
+/* ============ FOOTER ============ */
+.foot{padding:44px 0 26px;background:var(--ink);color:var(--d-2)}
+.foot-top{display:grid;grid-template-columns:1.2fr auto 1fr;gap:26px 40px;align-items:start;margin-bottom:36px}
+.foot-brand{display:flex;align-items:flex-start;gap:11px}
+.foot-brand .sq{margin-top:5px}
+.foot-name{font:700 18px/1.1 var(--disp);font-stretch:100%;letter-spacing:-.02em;color:var(--d-tx)}
+.foot-tag{margin-top:6px;font:400 11.5px/1.5 var(--mono);letter-spacing:.05em;color:var(--d-3)}
+.foot-links{display:flex;flex-wrap:wrap;gap:8px 24px;padding-top:3px}
+.foot-links a{font:500 14px/1.5 var(--body);color:var(--d-2);transition:color .2s}
+.foot-links a:hover{color:var(--d-tx)}
+.foot-contact{display:flex;flex-direction:column;align-items:flex-end;gap:6px;font:400 12.5px/1.5 var(--mono);text-align:right}
+.foot-contact button,.foot-contact a{color:var(--d-2);border-bottom:1px solid transparent;padding-bottom:1px;transition:color .2s,border-color .2s;word-break:break-word}
+.foot-contact button:hover,.foot-contact a:hover{color:var(--acc-hi);border-color:var(--acc-hi)}
+.foot-bottom{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;padding-top:18px;border-top:1px solid var(--d-line-soft);font:400 11.5px/1.6 var(--mono);letter-spacing:.04em;color:var(--d-3)}
 
-@media(max-width:900px){
-  .nav-links{display:none}
-  .nav-clock{display:none}
-  .grid4{grid-template-columns:1fr}
-  .stats{grid-template-columns:1fr 1fr}
-  .stat:nth-child(2){border-right:0}
-  .stat:nth-child(1),.stat:nth-child(2){border-bottom:1px solid var(--line)}
-  .steps{grid-template-columns:1fr 1fr}
-  .exp-row{grid-template-columns:1fr;gap:.5rem}
-  .svc-list a{grid-template-columns:2.6rem 1fr 1.6rem}
-  .svc-list p{grid-column:2}
-  .contact-grid{grid-template-columns:1fr}
-  .work-pin{min-height:0;padding:5rem 0}
-  .track{flex-direction:column;width:auto;padding:0 1.5rem}
-  .wcard{width:100%;min-height:0}
-  .progress-track{display:none}
-  .sec{padding:5rem 0}
+/* ============ TOAST + REVEAL ============ */
+.toast{position:fixed;left:50%;bottom:24px;z-index:200;display:flex;align-items:center;gap:10px;max-width:calc(100vw - 28px);padding:12px 17px;border-radius:10px;background:var(--ink);color:var(--paper);font:500 13.5px/1.35 var(--body);box-shadow:0 18px 44px -14px rgba(0,0,0,.5);opacity:0;pointer-events:none;transform:translate(-50%,14px);transition:opacity .25s,transform .4s var(--ease)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast svg{width:16px;height:16px;flex:none;color:#6fe39b}
+.js .rv{opacity:0;transform:translateY(14px);transition:opacity .65s var(--ease) var(--d,0s),transform .65s var(--ease) var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+.copied{opacity:.82}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width:1320px){.hero-side{display:none}}
+@media (max-width:1120px){.nav-status{display:none}}
+@media (max-width:1020px){
+  .hero-grid{grid-template-columns:1fr;gap:36px}
+  .hero-copy{max-width:62ch}
+  .code-wrap{max-width:660px;margin-right:10px}
+  .stats-grid{grid-template-columns:1fr 1fr;row-gap:30px}
+  .stat{padding-right:20px}
+  .stat:nth-child(3){padding-left:0;border-left:0}
+  .sec-head-grid{grid-template-columns:1fr;gap:18px;align-items:start}
+  .svc-grid{grid-template-columns:1fr;gap:36px}
+  .svc-aside{position:static}
+  .case-body{grid-template-columns:1fr;gap:30px}
+  .duo{grid-template-columns:1fr;gap:40px}
+  .bench-grid{grid-template-columns:1fr 1fr;row-gap:26px}
+  .steps{grid-template-columns:1fr 1fr;row-gap:32px}
+  .faq-grid{grid-template-columns:1fr;gap:26px}
+  .faq-left{position:static}
+  .cta-grid{grid-template-columns:1fr;align-items:start;gap:30px}
+  .book{justify-self:start}
+  .foot-top{grid-template-columns:1fr 1fr}
+  .foot-contact{grid-column:1 / -1;align-items:flex-start;text-align:left}
 }
-@media(max-width:560px){
-  .hero{padding-top:7rem}
-  .scene3d{height:300px}
-  .panel-ammo{display:none}
-  .panel-queue{width:180px;top:8px}
-  .panel-up{right:8px}
-  .steps{grid-template-columns:1fr}
-  .logo span{display:none}
+@media (max-width:900px){
+  .menu-btn{display:block}
+  .nav-links{position:fixed;top:var(--nh);left:0;right:0;flex-direction:column;align-items:stretch;gap:0;margin:0;padding:8px var(--pad) 20px;background:rgba(237,240,235,.98);border-bottom:1px solid var(--line);opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .25s,transform .35s var(--ease),visibility .25s}
+  .nav.open .nav-links{opacity:1;visibility:visible;transform:none}
+  .nav-links a{padding:15px 0;font:700 22px/1 var(--disp);letter-spacing:-.02em;border-bottom:1px solid var(--line-soft);color:var(--ink)}
+  .nav-links a::after{display:none}
+  .nav-links a:last-child{border-bottom:0}
+  .nav-right{margin-left:auto}
 }
-@media(min-width:901px) and (max-height:800px){
-  .work-pin{padding:5.2rem 0 2.2rem}
-  .wcard{min-height:24.5rem;padding:1.35rem 1.5rem}
-  .wviz{min-height:96px;margin:1rem 0 .9rem;padding:.8rem 1rem}
-  .wcard .num{font-size:2.1rem}
-  .work-head{margin-bottom:1.5rem}
-  .progress-track{margin-top:1.6rem}
+@media (max-width:640px){
+  :root{--nh:64px}
+  .brand-txt{font-size:16px}
+  .nav .btn{display:none}
+  .hero{padding-top:108px}
+  .hero-title{font-size:clamp(2.3rem,11.4vw,3rem)}
+  .code{font-size:11.6px;line-height:1.7;box-shadow:6px 6px 0 var(--acc)}
+  .code pre{padding:14px 14px 12px}
+  .code-wrap{margin-right:6px;margin-bottom:6px}
+  .stat{padding-right:12px}
+  .stat-n{font-size:2.6rem}
+  .svc-row{grid-template-columns:32px minmax(0,1fr) 28px;gap:4px 12px;padding:20px 10px;margin:0 -10px}
+  .svc-d{grid-column:2 / 4}
+  .ledger-row{grid-template-columns:1fr;gap:4px;padding:13px 0}
+  .sp-list{grid-template-columns:1fr}
+  .sp-figs{grid-template-columns:1fr 1fr}
+  .sp-fig{padding:16px 12px 14px 0}
+  .sp-fig + .sp-fig{padding-left:0;border-left:0}
+  .sp-fig:nth-child(even){padding-left:14px;border-left:1px solid var(--d-line-soft)}
+  .sp-fig:nth-child(n+3){border-top:1px solid var(--d-line-soft)}
+  .sp-n b{font-size:2.1rem}
+  .sp-fig > span{font-size:12.2px}
+  .sp-src{text-align:left}
+  .sp-brand{padding:6px 12px 6px 6px}
+  .sp-brand-i{width:34px;height:34px}
+  .sp-brand.wide .sp-brand-i{width:72px}
+  .sp-brand b{font-size:13.5px}
+  .steps{grid-template-columns:1fr;row-gap:28px}
+  .bench-grid{grid-template-columns:1fr;row-gap:22px}
+  .cta h2{font-size:clamp(2.2rem,10.4vw,3rem)}
+  .foot-top{grid-template-columns:1fr}
 }
-@media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important}
+@media (max-width:560px){
+  .stats-grid{grid-template-columns:1fr;row-gap:0}
+  .stat{padding:16px 0 0;border-left:0 !important}
+  .stat + .stat{padding-left:0;border-top:1px solid var(--line)}
+  .stat:first-child{border-top:0;padding-top:20px}
+  .stat:last-child{padding-bottom:4px}
+  .stat-d{max-width:40ch}
+  .hero-cta .btn{width:100%}
+  .faq-a{padding-right:6px}
+  .hook{font-size:11.2px}
+  .code-top{font-size:10.5px}
+  .code-foot{font-size:10.5px}
+  .ledger-top{font-size:10.8px}
+}
+@media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001s !important;animation-delay:0s !important;animation-iteration-count:1 !important;transition-duration:.001s !important}
+  .anim{opacity:1}
+  .hl > span{transform:none}
   .js .rv{opacity:1;transform:none}
-  .marquee-track{animation:none}
 }
 </style>
-<noscript><style>.rv{opacity:1!important;transform:none!important}</style></noscript>
 </head>
-<body>
-<script>document.documentElement.classList.add('js')</script>
+<body id="top">
+<div class="progress" id="progress" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- svg symbols -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 4v15M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15H4.2A2.2 2.2 0 0 1 2 12.8V4.2A2.2 2.2 0 0 1 4.2 2h8.6A2.2 2.2 0 0 1 15 4.2V5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4.5 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
 
 <!-- ================= NAV ================= -->
 <header class="nav" id="nav">
-  <div class="wrap">
-    <a class="logo" href="#top"><b>T07<sup>®</sup></b><span>TANISHK BHARDWAJ</span></a>
-    <nav aria-label="Primary">
-      <ul class="nav-links">
-        <li><a href="#work">Work</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#services">Services</a></li>
-        <li><a href="#process">Process</a></li>
-        <li><a href="#faq">FAQ</a></li>
-      </ul>
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="Tanishk Bhardwaj, back to top">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-txt">Tanishk<span>Bhardwaj</span></span>
+    </a>
+    <nav class="nav-links" id="navLinks" aria-label="Primary">
+      <a href="#services">Services</a>
+      <a href="#work">Work</a>
+      <a href="#process">Process</a>
+      <a href="#faq">FAQ</a>
     </nav>
-    <div style="display:flex;align-items:center;gap:1.4rem">
-      <span class="nav-clock"><span class="status-dot"></span>IN <b id="clock">--:--:--</b></span>
-      <a class="btn pri sm" href="#contact">Start a project</a>
+    <div class="nav-right">
+      <span class="nav-status"><i></i>Booking Jan 2027</span>
+      <button class="btn btn-ink btn-sm" type="button" data-copy="tanishk.irl" data-label="Copy Discord" data-copied="Copied ✓">
+        <svg aria-hidden="true"><use href="#i-copy"/></svg><span class="btn-label">Copy Discord</span>
+      </button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
     </div>
   </div>
 </header>
 
-<main id="top">
+<main id="main">
 
 <!-- ================= HERO ================= -->
-<section class="hero" id="hero">
-  <canvas id="webgl" aria-hidden="true"></canvas>
-  <div class="hero-grid-bg" aria-hidden="true"></div>
-  <div class="hero-fade" aria-hidden="true"></div>
-
+<section class="hero" aria-labelledby="hero-title">
   <div class="wrap">
-    <div class="hero-top">
-      <span><span class="status-dot"></span>Available for commissions</span>
-      <span>Discord systems · Minecraft · Backend</span>
-      <span>Portfolio — 2026</span>
-    </div>
-
-    <h1>
-      <span data-line>Tanishk</span>
-      <span class="line2"><span class="outline" data-line>Bhardwaj</span><span class="dot">.</span></span>
+    <p class="kicker anim a1"><span class="sq" aria-hidden="true"></span>Discord bot developer · Network &amp; staff manager · India (IST)</p>
+    <h1 class="hero-title" id="hero-title">
+      <span class="hl"><span>I build the bot.</span></span>
+      <span class="hl"><span>I run the server.</span></span>
+      <span class="hl"><span class="acc">You grow the community.</span></span>
     </h1>
 
-    <p class="hero-sub">I build the bots, <span class="serif-it">tier-testing</span> systems and server backends that keep serious Discord
-      and Minecraft communities running — fast, stable, and set up in minutes, not weekends.</p>
-
-    <div class="hero-proof" aria-label="Proof">
-      <span class="proof-chip"><b>100+</b> Discord servers worked with</span>
-      <span class="proof-chip">Admin on a <b>40K-member</b> community</span>
-      <span class="proof-chip"><b>11</b> gamemode tier queues</span>
-    </div>
-
-    <div class="hero-ctas">
-      <a class="btn pri" href="#contact">Start a project <span class="arr">→</span></a>
-      <a class="btn" href="#work">See the work</a>
-    </div>
-  </div>
-
-  <!-- 3D floating panels -->
-  <div class="hero-stage" aria-hidden="true">
-    <div class="scene3d" id="scene3d">
-      <div class="panel3d panel-main">
-        <div class="panel-win">
-          <span class="wdot" style="background:#ff5f57"></span>
-          <span class="wdot" style="background:#febc2e"></span>
-          <span class="wdot" style="background:#28c840"></span>
-          <span style="margin-left:.5rem">T07 PRIME — /setup</span>
+    <div class="hero-grid">
+      <div class="hero-copy anim a4">
+        <p class="hero-sub">I'm <strong>Tanishk Bhardwaj</strong>, aka T07. At <strong>ALPvP.net</strong> I'm the Network &amp; Staff Manager: I built their custom Python bot and I run everything in&#8209;game and on Discord. I also own <strong>CloudMC</strong> and handle marketing for <strong>Sponsify</strong>'s 5,000+ creator network. Before this: 100+ Discord servers and a 40,000-member community.</p>
+        <div class="hero-cta">
+          <button class="btn btn-ink btn-lg" type="button" data-copy="tanishk.irl" data-label="Copy Discord · tanishk.irl" data-copied="Copied. Now paste it in Discord">
+            <svg aria-hidden="true"><use href="#i-copy"/></svg><span class="btn-label">Copy Discord · tanishk.irl</span>
+          </button>
+          <a class="btn btn-line btn-lg" href="#work">See what I've built <svg aria-hidden="true"><use href="#i-arrow-down"/></svg></a>
         </div>
-        <div class="panel-body">
-          <div class="cmd">setup community --with automod</div>
-          <div><span class="ok">✓</span> <span class="dim">24 channels · 12 roles · panels built</span></div>
-          <div><span class="ok">✓</span> <span class="dim">persistent buttons + modals armed</span></div>
-          <div><span class="ok">✓</span> <span class="dim">welcome cards online</span></div>
-          <div><span class="dim">done in</span> 38s <span class="caret"></span></div>
-        </div>
+        <p class="hero-note">No forms. No sales calls. Just a DM. <a href="mailto:workwithtanishkbhardwaj@gmail.com">or email me</a></p>
       </div>
 
-      <div class="panel3d panel-float panel-queue">
-        <div class="pf-title"><span>PvPLeague queue</span><span class="live">● LIVE</span></div>
-        <div class="queue-row"><span>Crystal</span><span><span class="n">4</span> waiting</span></div>
-        <div class="queue-row"><span>NethPot</span><span><span class="n">2</span> waiting</span></div>
-        <div class="queue-row"><span>Sword</span><span>testing…</span></div>
-      </div>
+      <div class="hero-deck anim a5" id="heroDeck">
+        <div class="code-wrap">
+          <div class="code" role="img" aria-label="Python snippet from the ALPvP.net ticket module: a Discord UI view that opens a private ticket channel and saves it to SQLite.">
+            <div class="code-top"><span class="file">alpvp-bot / <b>cogs/tickets.py</b></span><span>python 3.12 · discord.py</span></div>
+            <pre aria-hidden="true"><code><span class="tc"># cogs/tickets.py — ALPvP.net bot</span>
+<span class="tk">class</span> <span class="tf">TicketPanel</span>(discord.ui.View):
 
-      <div class="panel3d panel-float panel-up">
-        <div class="pf-title"><span>Largest server run</span></div>
-        <div class="big-stat">40K<small> members</small></div>
-        <div style="font:400 .72rem var(--mono);color:var(--mute);margin-top:.35rem">admin · moderation · ops</div>
+    <span class="tk">@discord.ui.button</span>(label=<span class="ts">"Open a ticket"</span>,
+                       style=discord.ButtonStyle.primary)
+    <span class="tk">async def</span> <span class="tf">open_ticket</span>(self, itx, _):
+        <span class="tk">if</span> <span class="tk">await</span> db.tickets.open_for(itx.user.id):
+            <span class="tk">return await</span> itx.respond(<span class="ts">"Already open."</span>, ephemeral=<span class="tn">True</span>)
+
+        channel = <span class="tk">await</span> itx.guild.create_text_channel(
+            f<span class="ts">"ticket-{itx.user.name}"</span>, category=CATEGORY,
+            overwrites=TICKET_OVERWRITES,
+        )
+        <span class="tk">await</span> db.tickets.create(channel.id, itx.user.id)
+        <span class="tk">await</span> channel.send(embed=opening_embed(itx.user))
+        <span class="tk">await</span> itx.respond(f<span class="ts">"Opened: {channel.mention}"</span>, ephemeral=<span class="tn">True</span>)</code></pre>
+            <div class="code-foot" aria-hidden="true"><span class="tag">ok</span><span class="tickMsg msg">ticket #0142 closed → transcript saved</span></div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
-
-  <div class="scroll-hint">Scroll</div>
+  <div class="hero-side" aria-hidden="true">Portfolio · 2026 / 27</div>
 </section>
 
-<!-- marquee -->
-<div class="marquee" aria-hidden="true">
-  <div class="marquee-track" id="mqTrack">
-    <span>Python</span><span class="a">·</span><span>discord.py</span><span class="a">·</span><span>Asyncio</span><span class="a">·</span>
-    <span>Tier testing systems</span><span class="a">·</span><span>Paper 1.21.1</span><span class="a">·</span><span>Skript</span><span class="a">·</span>
-    <span>SQLite</span><span class="a">·</span><span>AutoMod</span><span class="a">·</span><span>Ticket systems</span><span class="a">·</span><span>Backups</span><span class="a">·</span>
+<!-- ================= TRACK RECORD ================= -->
+<section class="stats" aria-label="Track record in numbers">
+  <div class="wrap stats-grid">
+    <div class="stat rv">
+      <div class="stat-n"><b data-count="100">100</b><i>+</i></div>
+      <div class="stat-l">Discord servers</div>
+      <p class="stat-d">worked with across bots, setups and server management</p>
+    </div>
+    <div class="stat rv" style="--d:.06s">
+      <div class="stat-n"><b data-count="40">40</b><i>K</i></div>
+      <div class="stat-l">member community</div>
+      <p class="stat-d">served as an admin in a 40,000-member community</p>
+    </div>
+    <div class="stat rv" style="--d:.12s">
+      <div class="stat-n"><b data-count="5">5</b><i>K+</i></div>
+      <div class="stat-l">creator network</div>
+      <p class="stat-d">Sponsify's community, where I run marketing with big creators</p>
+    </div>
+    <div class="stat rv" style="--d:.18s">
+      <div class="stat-n"><b data-count="26">26</b></div>
+      <div class="stat-l">modules live</div>
+      <p class="stat-d">inside the ALPvP.net bot I built, backed by 38 database tables</p>
+    </div>
   </div>
-</div>
+</section>
 
-<!-- ================= WHY / STATS ================= -->
-<section class="sec" id="why">
-  <div class="wrap">
-    <div class="stats rv">
-      <div class="stat"><b><span data-count="100">0</span><em>+</em></b><span>Discord servers<br>worked with</span></div>
-      <div class="stat"><b><span data-count="40">0</span><em>K</em></b><span>Largest community<br>admined</span></div>
-      <div class="stat"><b><span data-count="11">0</span></b><span>Gamemode queues in<br>one tier-testing bot</span></div>
-      <div class="stat"><b><span data-count="1">0</span></b><span>Command to set up<br>a whole server</span></div>
-    </div>
+<!-- ================= SERVICES ================= -->
+<section class="svc" id="services" aria-labelledby="svc-title">
+  <div class="wrap svc-grid">
+    <aside class="svc-aside">
+      <p class="eyebrow rv">What I do</p>
+      <h2 class="display rv" id="svc-title">One person for the parts nobody wants to babysit.</h2>
+      <p class="lead rv" style="--d:.06s">Most owners don't need another dev who disappears after the invoice. They need someone who can build the bot, set up the server, wire Minecraft into Discord and keep it running.</p>
+      <p class="lead rv" style="--d:.1s">That's been my job at ALPvP.net, CloudMC and beyond.</p>
+      <button class="tlink rv" style="--d:.14s" type="button" data-copy="tanishk.irl" data-label="Not sure what you need? DM me" data-copied="Copied. See you in DMs"><span class="btn-label">Not sure what you need? DM me</span> <svg aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+    </aside>
 
-    <div class="mono-label rv">01 — Why hire me</div>
-    <div class="sec-head">
-      <h2 class="rv">One developer.<br>The <span class="serif-it">whole</span> stack.</h2>
-      <p class="side rv">Bots, Minecraft systems, tier-testing queues and a website — built by the same person, so every part actually fits together.</p>
-    </div>
+    <div class="svc-list">
+      <a class="svc-row rv" href="#contact">
+        <span class="svc-n">01</span>
+        <div class="svc-t"><h3>Custom Discord bots</h3>
+          <div class="svc-d">
+            <p>From a single feature to a full community bot like ALPvP's: tickets, automod, logs, giveaways, leveling, temp voice, account linking and whatever else your server needs.</p>
+            <div class="svc-tags"><span>Python</span><span>discord.py</span><span>SQLite</span><span>Docs included</span></div>
+          </div>
+        </div>
+        <span class="svc-arr" aria-hidden="true"><svg><use href="#i-arrow-up"/></svg></span>
+      </a>
 
-    <div class="grid4">
-      <article class="rs tilt rv">
-        <div class="glare"></div><span class="n">/ 01</span>
-        <h3>Fast, then reviewed</h3>
-        <p>I use AI-assisted workflows to move quickly, but I read and test every line myself before it goes live. Speed without the mystery bugs.</p>
-      </article>
-      <article class="rs tilt rv" style="--d:.08s">
-        <div class="glare"></div><span class="n">/ 02</span>
-        <h3>Built to stay online</h3>
-        <p>Async Python, persistent buttons and modals that survive restarts, and atomic saves — so data is never half-written when it matters.</p>
-      </article>
-      <article class="rs tilt rv" style="--d:.16s">
-        <div class="glare"></div><span class="n">/ 03</span>
-        <h3>Run servers, not just code</h3>
-        <p>I've admined a 40K-member community and worked across 100+ servers. I build for real staff teams, real queues, and real 2am problems.</p>
-      </article>
-      <article class="rs tilt rv" style="--d:.24s">
-        <div class="glare"></div><span class="n">/ 04</span>
-        <h3>Clear scope, up front</h3>
-        <p>You get a plan and a quote before I write a single line. No surprises mid-project, no “that's extra” later.</p>
-      </article>
+      <a class="svc-row rv" href="#contact">
+        <span class="svc-n">02</span>
+        <div class="svc-t"><h3>Server setup &amp; management</h3>
+          <div class="svc-d">
+            <p>Channels, roles, permissions, onboarding, verification and staff workflows, set up properly the first time and actually maintained after. Staff teams stay organised, chats stay clean.</p>
+            <div class="svc-tags"><span>Structure</span><span>AutoMod</span><span>Staff ops</span></div>
+          </div>
+        </div>
+        <span class="svc-arr" aria-hidden="true"><svg><use href="#i-arrow-up"/></svg></span>
+      </a>
+
+      <a class="svc-row rv" href="#contact">
+        <span class="svc-n">03</span>
+        <div class="svc-t"><h3>Minecraft × Discord</h3>
+          <div class="svc-d">
+            <p>Paper server setups, Skripts, custom plugins, webhook bridges, live player counts, tournaments and Discord ↔ Minecraft account linking. One connected ecosystem, not five loose tools.</p>
+            <div class="svc-tags"><span>Paper</span><span>Java</span><span>Skript</span><span>Webhooks</span></div>
+          </div>
+        </div>
+        <span class="svc-arr" aria-hidden="true"><svg><use href="#i-arrow-up"/></svg></span>
+      </a>
+
+      <a class="svc-row rv" href="#contact">
+        <span class="svc-n">04</span>
+        <div class="svc-t"><h3>Stores &amp; websites</h3>
+          <div class="svc-d">
+            <p>Hand-written storefronts and landing pages like CloudMC's store. Fast, mobile-first and built to turn visitors into buyers, not just look pretty in a screenshot.</p>
+            <div class="svc-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Storefronts</span></div>
+          </div>
+        </div>
+        <span class="svc-arr" aria-hidden="true"><svg><use href="#i-arrow-up"/></svg></span>
+      </a>
+
+      <a class="svc-row rv" href="#contact">
+        <span class="svc-n">05</span>
+        <div class="svc-t"><h3>Creator marketing &amp; promos</h3>
+          <div class="svc-d">
+            <p>Promotions and campaigns through Sponsify's 5,000+ member network, alongside creators like Living Legend, Spunky Insaan and UG Playz. Your server in front of the right audience.</p>
+            <div class="svc-tags"><span>Sponsify</span><span>Campaigns</span><span>Creator network</span></div>
+          </div>
+        </div>
+        <span class="svc-arr" aria-hidden="true"><svg><use href="#i-arrow-up"/></svg></span>
+      </a>
     </div>
   </div>
 </section>
 
 <!-- ================= WORK ================= -->
-<section class="work-sec" id="work">
-  <div class="work-pin" id="workPin">
-    <div class="wrap work-head">
-      <div>
-        <div class="mono-label on-paper" style="margin-bottom:.8rem">02 — Selected work</div>
-        <h2>Built &amp; <span class="serif-it">shipped</span></h2>
-      </div>
-      <span class="drag-hint" id="workHint">Scroll to explore →</span>
-    </div>
-
-    <div class="track" id="track">
-      <!-- 01 -->
-      <article class="wcard tilt">
-        <div class="glare"></div>
-        <div class="wcard-top"><span class="num">01</span><span class="tag">Live · Flagship</span></div>
-        <div class="wviz">
-          <div><span class="acc">›</span> <span class="w">/setup</span></div>
-          <div><span class="ok">✓</span> <span class="dim">channels, roles, panels</span></div>
-          <div><span class="ok">✓</span> <span class="dim">join-to-create voice</span></div>
-          <div><span class="dim">setup time&nbsp;&nbsp;</span><span class="w">manual: hours → T07: ~1 min</span></div>
-        </div>
-        <h3>T07 PRIME</h3>
-        <p class="one">A community server, configured end-to-end by one command.</p>
-        <dl>
-          <dt>Goal</dt><dd>Take a server from empty to fully set up without hours of manual clicking.</dd>
-          <dt>Built</dt><dd>One-command setup for channels, roles and panels. Persistent views &amp; modals, join-to-create voice, generated welcome cards, AutoMod.</dd>
-          <dt>Stack</dt><dd>Python · discord.py · Pillow · atomic JSON</dd>
-        </dl>
-        <div class="foot">Discord bot — server automation</div>
-      </article>
-
-      <!-- 02 -->
-      <article class="wcard c-accent tilt">
-        <div class="glare"></div>
-        <div class="wcard-top"><span class="num">02</span><span class="tag">Tier testing</span></div>
-        <div class="wviz">
-          <div><span class="w">Crystal</span> <span class="dim">———</span> <span class="acc">4 in queue</span></div>
-          <div><span class="w">NethPot</span> <span class="dim">———</span> <span class="acc">2 in queue</span></div>
-          <div><span class="w">Sword</span> <span class="dim">———</span> <span class="ok">testing now</span></div>
-          <div><span class="dim">+ 8 more gamemodes, one bot</span></div>
-        </div>
-        <h3>PvPLeague</h3>
-        <p class="one">Tier testing for competitive Minecraft PvP, without the chaos.</p>
-        <dl>
-          <dt>Goal</dt><dd>Run fair, organized tier tests across many gamemodes at once.</dd>
-          <dt>Built</dt><dd>Per-gamemode waitlists (11 modes), private testing channels, player profiles, kit cooldowns and persistent queue state across restarts.</dd>
-          <dt>Stack</dt><dd>Python · discord.py · SQLite · aiosqlite</dd>
-        </dl>
-        <div class="foot">Discord bot — queues · profiles · cooldowns</div>
-      </article>
-
-      <!-- 03 -->
-      <article class="wcard c-3 tilt">
-        <div class="glare"></div>
-        <div class="wcard-top"><span class="num">03</span><span class="tag">Service</span></div>
-        <div class="wviz">
-          <div><span class="ok">●</span> <span class="w">paper-1.21.1</span> <span class="dim">online</span></div>
-          <div><span class="dim">economy balance</span> <span class="w">✓ tuned</span></div>
-          <div><span class="dim">backups&nbsp;&nbsp;</span> <span class="w">automated · rolling</span></div>
-        </div>
-        <h3>Minecraft servers</h3>
-        <p class="one">An SMP that launches with the economy already working.</p>
-        <dl>
-          <dt>Goal</dt><dd>Launch a Paper SMP with shops, economy and tooling ready on day one.</dd>
-          <dt>Built</dt><dd>Paper 1.21.1 setup, balanced economy, GUI shops, custom Skripts and automated rolling backups.</dd>
-          <dt>Stack</dt><dd>Paper · Skript · configuration</dd>
-        </dl>
-        <div class="foot">Minecraft — SMP setup &amp; tooling</div>
-      </article>
-
-      <!-- 04 -->
-      <article class="wcard tilt">
-        <div class="glare"></div>
-        <div class="wcard-top"><span class="num">04</span><span class="tag">Service</span></div>
-        <div class="wviz">
-          <div><span class="dim">$</span> <span class="w">lighthouse</span> <span class="dim">——</span> <span class="ok">fast, responsive</span></div>
-          <div><span class="dim">layout&nbsp;&nbsp;</span><span class="w">mobile-first</span></div>
-          <div><span class="dim">motion&nbsp;&nbsp;&nbsp;</span><span class="w">smooth, subtle</span></div>
-        </div>
-        <h3>Websites</h3>
-        <p class="one">A page that loads fast and looks like you meant it.</p>
-        <dl>
-          <dt>Goal</dt><dd>Give a community or creator a sharp homepage that doesn't feel generic.</dd>
-          <dt>Built</dt><dd>Responsive landing pages with clean UI, real motion and fast load times — like this one.</dd>
-          <dt>Stack</dt><dd>HTML · CSS · JavaScript</dd>
-        </dl>
-        <div class="foot">Web — landing pages</div>
-      </article>
-    </div>
-    <div class="progress-track"><div class="progress-fill" id="workProgress"></div></div>
-  </div>
-</section>
-
-<!-- ================= EXPERIENCE ================= -->
-<section class="sec" id="experience">
+<section class="work dark" id="work" aria-labelledby="work-title">
   <div class="wrap">
-    <div class="mono-label rv">03 — Experience</div>
-    <div class="sec-head">
-      <h2 class="rv">The part screenshots <span class="serif-it">don't</span> show.</h2>
-      <p class="side rv">Code is half the job. The other half is having actually run communities at scale — and knowing what breaks first.</p>
+    <header class="sec-head">
+      <p class="eyebrow rv">Selected work</p>
+      <div class="sec-head-grid">
+        <h2 class="display rv" id="work-title">Built, shipped, still running.</h2>
+        <p class="lead rv" style="--d:.08s">Four places where I'm hands-on right now, plus a few things from the workbench. Real servers, real communities, real code in production.</p>
+      </div>
+    </header>
+
+    <!-- CASE 01 -->
+    <article class="case rv">
+      <div class="case-meta">
+        <span class="tag tag-live">Live</span>
+        <span>Dec 2026 – Present</span>
+        <span>01 / 04</span>
+      </div>
+      <h3 class="case-title">ALPvP.net</h3>
+      <p class="case-role">Network Manager · Staff Manager · Bot Developer</p>
+      <div class="case-body">
+        <div class="case-copy">
+          <p>I'm not just the bot dev at ALPvP.net. I'm the Network &amp; Staff Manager: I handle everything in-game and on Discord, from the staff team and player support to how the whole place is run. And because off-the-shelf bots couldn't do the job, I built the custom Python bot myself with discord.py and SQLite, covering everything from moderation to account linking.</p>
+          <figure class="dc" aria-label="Discord ticket panel posted by the ALPvP.net bot">
+            <div class="dc-top"><span><b>#</b> open-a-ticket</span><span>ALPvP.net</span></div>
+            <div class="dc-body">
+              <span class="dc-av" aria-hidden="true">T</span>
+              <div class="dc-main">
+                <div class="dc-who"><b>ALPvP</b><span class="dc-bot">Bot</span><span class="dc-time">Today at 21:04</span></div>
+                <div class="dc-embed">
+                  <b>Open a ticket</b>
+                  <p>Need help, want to report a player, or appeal a punishment? Open a private ticket and our staff team will pick it up.</p>
+                  <span>ALPvP.net · Support desk</span>
+                </div>
+                <div class="dc-btns" aria-hidden="true"><span class="dc-btn pri">Open a ticket</span><span class="dc-btn">View FAQ</span></div>
+              </div>
+            </div>
+            <div class="dc-foot"><i></i><span>persistent view · transcript saved to SQLite on close</span></div>
+          </figure>
+          <p class="pull">"Everything in-game, everything on Discord. One person accountable."</p>
+          <a class="tlink" href="#contact">Need a bot and someone to run it? <svg aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+        </div>
+        <dl class="ledger" aria-label="What I build and manage at ALPvP.net">
+          <div class="ledger-top"><span>What I manage &amp; build</span><span>26 modules · 38 tables</span></div>
+          <div class="ledger-row">
+            <dt>Network &amp; staff management</dt>
+            <dd>Running ALPvP.net end to end: in-game operations, the staff team, player support, promotions and the Discord server.</dd>
+          </div>
+          <div class="ledger-row">
+            <dt>Moderation &amp; AutoMod</dt>
+            <dd>Ban, kick, timeout, warn, purge and lock, plus automatic blocking for spam, raid joins and scam links.</dd>
+          </div>
+          <div class="ledger-row">
+            <dt>Audit logs</dt>
+            <dd>Deleted and edited messages, joins and leaves, role changes and voice activity, all logged where staff can actually find them.</dd>
+          </div>
+          <div class="ledger-row">
+            <dt>Onboarding &amp; support</dt>
+            <dd>Welcome system, verification, self-roles, a full ticket system with transcripts, and staff applications with review.</dd>
+          </div>
+          <div class="ledger-row">
+            <dt>Community &amp; fun</dt>
+            <dd>Custom embeds, quick tags like <b>!ip</b>, suggestions, starboard, polls, reminders, giveaways, invite tracking, levels with rank cards, temp voice channels and counting.</dd>
+          </div>
+          <div class="ledger-row">
+            <dt>Minecraft integration</dt>
+            <dd>Live alpvp.net status and player count, tournaments, clip submissions, and Discord ↔ Minecraft account linking with one-time codes.</dd>
+          </div>
+          <div class="ledger-row">
+            <dt>Under the hood</dt>
+            <dd>26 modules, 38 database tables, persistent panels that survive restarts, a single background scheduler and full command documentation.</dd>
+          </div>
+        </dl>
+      </div>
+    </article>
+
+    <!-- CASE 02 · SPONSIFY -->
+    <article class="case spon rv" aria-labelledby="spon-title">
+      <div class="case-meta">
+        <span class="tag tag-solid">Marketing Manager</span>
+        <span>02 / 04</span>
+        <a class="tag tag-line" href="https://sponsify.in" target="_blank" rel="noopener">sponsify.in <svg aria-hidden="true"><use href="#i-arrow-up"/></svg></a>
+      </div>
+      <h3 class="case-title" id="spon-title"><img class="sp-logo" src="data:image/webp;base64,UklGRgwCAABXRUJQVlA4IAACAAAQDgCdASpgAGAAPj0cikOiIaEWqqwwIAPEtIAIjfj//4nONwT3JrZovyH/N+wH/HeeAJTLQNfBFYasw1NT1GTI8lvvpbLaDcxqHEoewu2uZVWZ/+O9tfcSpBKwp/IRyG8k//eHD6q/s5LfoCDbfD2NIIDOPDmMkyUAAP7+APAgXh/nZBMlFsBu2xvkSa/9vf6S0L05p/OsdO1tGVOnoy7udx56MQWbKEM4xpUU+m00wC+F1Fz03gw7GZU+ZLK8f7GuqU8wZzkMeRkDZPIjrL+ArTXSl+ln0zv81xFFVWn0zpHqPoMeWH+OwlwKK15ahdR73/5IN90du+6iOU+PdX/L7brdaCEISuX7QmN+9CzTnpHSZ37f99guwbTryWfZcDZIcUuCh28/kRbi/rbsp4pR3CZVVn9PZvpsZy7ykWu/97EgdCqF4vck1hOGJblcR122wYyAVFh/feMCanJ01e+If2HGugf/YF7f/5g8kzce2xksajyBT8GS0qipuLhb/yfhtq2/lc/nDgYYbPU39AfnHWGaLVh4OtBBDb9BPjAC2fpb8xLz6AXbmU6yr0MSYtiIZ9m9UIcbqz1SQ+Tv77WCQSmU8Z3eyU2VWVtr3O7/hKhv48VF/yAZEcyOzld+8OVsRYwESsUptdsWPVH0vTKIJQzssamJD+YF1GfHAAAAAA==" alt="" width="60" height="60">Sponsify</h3>
+      <p class="case-role">Marketing Manager · Creator campaigns</p>
+      <div class="case-body">
+        <div class="case-copy">
+          <p>Sponsify is a creator-first sponsorship agency: it pairs brands and servers with gaming creators. I run the marketing side, which means pitching, matching creators to the right campaign, chasing deliverables and getting promos live in front of a 5,000+ member community.</p>
+          <p>Half of it is group chats and spreadsheets. The other half is making sure the promo actually goes live on time.</p>
+          <p class="pull">"Pitch, match, launch, repeat. Yahi mera kaam hai."</p>
+          <a class="tlink" href="#contact">Put creators behind your server <svg aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+        </div>
+
+        <div class="sp-roster">
+          <div class="sp-roster-head">
+            <h4>Creator roster</h4>
+            <span>6 of 120+ on sponsify.in</span>
+          </div>
+          <ul class="sp-list">
+            <li class="rc light">
+              <img class="rc-av" src="data:image/webp;base64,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" alt="" width="46" height="46">
+              <div class="rc-who"><b>Adi Spot</b><span>@adi_spot</span></div>
+              <div class="rc-subs">2.35M<span>subs</span></div>
+            </li>
+            <li class="rc">
+              <img class="rc-av" src="data:image/webp;base64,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" alt="" width="46" height="46">
+              <div class="rc-who"><b>UBAIDzZ</b><span>@ubaidzz</span></div>
+              <div class="rc-subs">1.33M<span>subs</span></div>
+            </li>
+            <li class="rc">
+              <img class="rc-av" src="data:image/webp;base64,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" alt="" width="46" height="46">
+              <div class="rc-who"><b>Blazzy</b><span>@blazzy</span></div>
+              <div class="rc-subs">876K<span>subs</span></div>
+            </li>
+            <li class="rc light">
+              <img class="rc-av" src="data:image/webp;base64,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" alt="" width="46" height="46">
+              <div class="rc-who"><b>MrJadoo</b><span>@mrjadoo</span></div>
+              <div class="rc-subs">867K<span>subs</span></div>
+            </li>
+            <li class="rc light">
+              <img class="rc-av" src="data:image/webp;base64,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" alt="" width="46" height="46">
+              <div class="rc-who"><b>Bug Craft</b><span>@bug_craft</span></div>
+              <div class="rc-subs">382K<span>subs</span></div>
+            </li>
+            <li class="rc">
+              <img class="rc-av" src="data:image/webp;base64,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" alt="" width="46" height="46">
+              <div class="rc-who"><b>Sorlec</b><span>@sorlec</span></div>
+              <div class="rc-subs">214K<span>subs</span></div>
+            </li>
+          </ul>
+          <p class="sp-also">Campaigns alongside <b>Living Legend</b>, <b>Spunky Insaan</b>, <b>UG Playz</b> and more.</p>
+        </div>
+      </div>
+
+      <div class="sp-figs" aria-label="Sponsify agency numbers">
+        <div class="sp-fig">
+          <div class="sp-n"><b data-count="120">120</b><i>+</i></div>
+          <span>creators onboarded</span>
+        </div>
+        <div class="sp-fig">
+          <div class="sp-n"><b data-count="135">135</b><i>+</i></div>
+          <span>brands &amp; agencies reached</span>
+        </div>
+        <div class="sp-fig">
+          <div class="sp-n"><b data-count="54">54</b><i>+</i></div>
+          <span>campaign deals closed</span>
+        </div>
+        <div class="sp-fig">
+          <div class="sp-n"><b data-count="24">24</b><i>M+</i></div>
+          <span>combined audience reach</span>
+        </div>
+      </div>
+      <p class="sp-src">Figures as listed on sponsify.in</p>
+
+      <div class="sp-brands">
+        <div class="sp-brands-head">
+          <h4>Brands on the board</h4>
+          <span>Servers, hosts and apps Sponsify works with on sponsify.in.</span>
+        </div>
+        <ul>
+          <li class="sp-brand"><span class="sp-brand-i"><img src="data:image/webp;base64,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" alt="" width="38" height="38"></span><b>DriftPvP</b></li>
+          <li class="sp-brand"><span class="sp-brand-i"><img src="data:image/webp;base64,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" alt="" width="38" height="38"></span><b>Nexter Cloud</b></li>
+          <li class="sp-brand"><span class="sp-brand-i"><img src="data:image/webp;base64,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" alt="" width="38" height="38"></span><b>Bamboo Nodes</b></li>
+          <li class="sp-brand"><span class="sp-brand-i"><img src="data:image/webp;base64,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" alt="" width="38" height="38"></span><b>Godlike Host</b></li>
+          <li class="sp-brand wide"><span class="sp-brand-i"><img src="data:image/webp;base64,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" alt="" width="82" height="38"></span><b>Eclean</b></li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- CASES 03-04 -->
+    <div class="duo">
+      <article class="caso rv">
+        <div class="case-meta">
+          <span class="tag tag-line">Owner</span>
+          <span>03 / 04</span>
+        </div>
+        <h3>CloudMC</h3>
+        <p class="caso-role">Owner · Store, server &amp; custom tooling</p>
+        <p class="caso-desc">I own CloudMC, a Minecraft store and server. That means the whole stack: the storefront selling ranks, points and crate keys, the server and staff side, and the custom Python bot and plugins that hold it together.</p>
+        <ul class="ticks">
+          <li><b>CloudMC Store</b> · storefront for ranks, points and crate keys, built and run by me</li>
+          <li><b>Server &amp; staff management</b> · day-to-day operations and team coordination</li>
+          <li><b>Python bot</b> · custom tooling built for the CloudMC community</li>
+          <li><b>Custom plugins</b> · anticheat logs and every command pushed to Discord via webhooks, plus a custom animation plugin</li>
+        </ul>
+        <div class="hook" aria-hidden="true">
+          <div class="hook-h"><span>webhook bridge</span><span class="ok">200 ok</span></div>
+          <div><span class="hk">anticheat</span> log → delivered</div>
+          <div><span class="hk">command</span> use → logged</div>
+          <div><span class="hk">animation</span> plugin → running</div>
+        </div>
+      </article>
+
+      <article class="caso rv" style="--d:.08s">
+        <div class="case-meta">
+          <span class="tag tag-line">Admin</span>
+          <span>04 / 04</span>
+        </div>
+        <h3>City of Genius</h3>
+        <p class="caso-role">Admin · YesGeniusGamerz's community · 300+ members</p>
+        <p class="caso-desc">I'm an admin in City of Genius, the community around YouTuber YesGeniusGamerz. I handle chat management and staff management: keeping conversations clean, the staff team coordinated and the place running smoothly for 300+ members.</p>
+        <ul class="ticks">
+          <li><b>Chat management</b> · keeping channels clean, active and welcoming</li>
+          <li><b>Staff management</b> · coordinating the team and keeping standards high</li>
+          <li><b>Scale</b> · 300+ members in a creator-led community</li>
+        </ul>
+        <div class="hook" aria-hidden="true">
+          <div class="hook-h"><span>community sheet</span><span class="ok">admin</span></div>
+          <div><span class="hk">creator</span> → YesGeniusGamerz</div>
+          <div><span class="hk">members</span> → 300+</div>
+          <div><span class="hk">scope</span> → chat + staff management</div>
+        </div>
+      </article>
     </div>
 
-    <div class="exp-rows rv">
-      <div class="exp-row">
-        <div class="when">Admin — 40K members</div>
-        <div>
-          <h3>Admin, 40,000-member Discord server</h3>
-          <p>Day-to-day operations for one of the largest communities I've worked with.</p>
-        </div>
-        <ul>
-          <li>Staff coordination &amp; moderation oversight</li>
-          <li>AutoMod tuning, ticket flow, escalation rules</li>
-          <li>What “busy” actually looks like at 40K scale</li>
-        </ul>
+    <!-- WORKBENCH -->
+    <div class="bench">
+      <div class="bench-head rv">
+        <h3>More from the workbench</h3>
+        <span>Side builds · experiments · older wins</span>
       </div>
-
-      <div class="exp-row">
-        <div class="when">100+ servers</div>
-        <div>
-          <h3>Discord systems across 100+ communities</h3>
-          <p>Bots, setups and automation shipped for server owners, creators and communities of every size.</p>
+      <div class="bench-grid">
+        <div class="bench-i rv">
+          <span class="bn">01</span>
+          <h4>PvPLeague</h4>
+          <p>Tier-testing bot with per-gamemode waitlists across 11 modes, private test channels, player profiles and queue state that survives restarts.</p>
+          <span class="bs">Python · discord.py · SQLite</span>
         </div>
-        <ul>
-          <li>Slash commands, buttons, modals &amp; embeds</li>
-          <li>Server-setup automation and ticket systems</li>
-          <li>Backup, persistence and reliability work</li>
-        </ul>
-      </div>
-
-      <div class="exp-row">
-        <div class="when">Tier testing</div>
-        <div>
-          <h3>Tier-testing systems — PvPLeague</h3>
-          <p>Competitive PvP test infrastructure for 11 gamemodes, built to survive restarts mid-queue.</p>
+        <div class="bench-i rv" style="--d:.06s">
+          <span class="bn">02</span>
+          <h4>T07 Prime</h4>
+          <p>Discord server setup in one command: channels, roles, panels, persistent views, join-to-create voice and generated welcome cards.</p>
+          <span class="bs">Python · discord.py · Pillow</span>
         </div>
-        <ul>
-          <li>Per-mode waitlists &amp; private test channels</li>
-          <li>Player profiles, kit cooldowns, result logging</li>
-          <li>SQLite-backed state, persistent views</li>
-        </ul>
+        <div class="bench-i rv" style="--d:.12s">
+          <span class="bn">03</span>
+          <h4>ALWTO redesign</h4>
+          <p>Full rebuild of a live Minecraft PvP tier-list: leaderboard, profiles, compare, calculator, records, team and more, wired to its real API.</p>
+          <span class="bs">HTML · CSS · JS · GSAP</span>
+        </div>
+        <div class="bench-i rv" style="--d:.18s">
+          <span class="bn">04</span>
+          <h4>Paper SMP kit</h4>
+          <p>Paper 1.21.1 setup with a balanced economy, GUI shops, custom Skripts and automated rolling backups, ready on launch day.</p>
+          <span class="bs">Paper · Skript · Config</span>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
 <!-- ================= PROCESS ================= -->
-<section class="sec proc" id="process">
+<section class="proc" id="process" aria-labelledby="proc-title">
   <div class="wrap">
-    <div class="mono-label rv">04 — Process</div>
-    <div class="sec-head">
-      <h2 class="rv">First message<br>to <span class="serif-it">live.</span></h2>
-    </div>
-    <div class="steps" id="steps">
-      <span class="fill"></span>
-      <div class="step rv"><div class="b">01</div><h3>Brief</h3><p>You tell me what you need, what “done” looks like, and when. Rough is fine — I'll ask the rest.</p></div>
-      <div class="step rv" style="--d:.1s"><div class="b">02</div><h3>Plan</h3><p>You get a scope, a plan and a quote before any code. Approve it, or walk away — no pressure either way.</p></div>
-      <div class="step rv" style="--d:.2s"><div class="b">03</div><h3>Build</h3><p>I build in stages and test as I go. You see progress, not silence, and can steer while it's cheap to change.</p></div>
-      <div class="step rv" style="--d:.3s"><div class="b">04</div><h3>Launch</h3><p>It goes live in your server. If something surfaces after launch, I fix it — that's part of the job.</p></div>
-    </div>
-  </div>
-</section>
+    <header class="sec-head">
+      <p class="eyebrow rv">How it works</p>
+      <div class="sec-head-grid">
+        <h2 class="display rv" id="proc-title">From first DM to live, without the mess.</h2>
+        <p class="lead rv" style="--d:.08s">You've probably been burned by a dev who went quiet halfway. Here's how I make sure that doesn't happen.</p>
+      </div>
+    </header>
 
-<!-- ================= SERVICES ================= -->
-<section class="sec" id="services">
-  <div class="wrap">
-    <div class="mono-label rv">05 — Services</div>
-    <div class="sec-head">
-      <h2 class="rv">What I can build<br>for <span class="serif-it">you.</span></h2>
-      <p class="side rv">For server owners, creators and communities. Pick a row — it takes you straight to contact.</p>
+    <div class="steps">
+      <div class="step rv">
+        <span class="step-n">01</span>
+        <h3>Tell me what you need</h3>
+        <p>Message me on Discord with your server, what's broken or what you want built, and a rough budget if you have one. No forms, no calls, no 10-page brief.</p>
+      </div>
+      <div class="step rv" style="--d:.06s">
+        <span class="step-n">02</span>
+        <h3>Get a fixed quote</h3>
+        <p>You get a clear scope, a fixed price and a realistic timeline before anything starts. No hourly surprises, no vague estimates.</p>
+      </div>
+      <div class="step rv" style="--d:.12s">
+        <span class="step-n">03</span>
+        <h3>Built in the open</h3>
+        <p>You watch it come together on a staging server and can course-correct early. I don't disappear for three weeks and come back with a surprise.</p>
+      </div>
+      <div class="step rv" style="--d:.18s">
+        <span class="step-n">04</span>
+        <h3>Launch &amp; handover</h3>
+        <p>The bot goes live with full command docs and setup notes, and I walk you through everything. Ongoing maintenance is there if you want it.</p>
+      </div>
     </div>
-    <div class="svc-list rv">
-      <a href="#contact"><span class="n">/ 01</span><h3>Custom Discord bots</h3><p>Slash commands, buttons, modals, embeds, AutoMod and ticket systems.</p><span class="arr-s">→</span></a>
-      <a href="#contact"><span class="n">/ 02</span><h3>Tier testing &amp; queues</h3><p>11-gamemode waitlists, private test channels, player profiles and kit cooldowns.</p><span class="arr-s">→</span></a>
-      <a href="#contact"><span class="n">/ 03</span><h3>Server setup automation</h3><p>One command that builds channels, roles and panels — T07 PRIME style.</p><span class="arr-s">→</span></a>
-      <a href="#contact"><span class="n">/ 04</span><h3>Minecraft server tech</h3><p>Paper SMP setup, balanced economy, GUI shops and custom Skripts.</p><span class="arr-s">→</span></a>
-      <a href="#contact"><span class="n">/ 05</span><h3>Backups &amp; reliability</h3><p>Automated rolling backups, atomic saves, bots that survive restarts.</p><span class="arr-s">→</span></a>
-      <a href="#contact"><span class="n">/ 06</span><h3>Websites</h3><p>Responsive landing pages that load fast and look intentional.</p><span class="arr-s">→</span></a>
+
+    <div class="promise rv">
+      <span>Fixed quote before I start</span>
+      <span>Updates in the open</span>
+      <span>Docs handed over at launch</span>
+      <span>English ya Hindi, dono chalega</span>
     </div>
   </div>
 </section>
 
 <!-- ================= FAQ ================= -->
-<section class="sec faq-sec" id="faq">
-  <div class="wrap">
-    <div class="mono-label rv">06 — Questions</div>
-    <div class="sec-head">
-      <h2 class="rv">Before you <span class="serif-it">message</span> me.</h2>
+<section class="faq" id="faq" aria-labelledby="faq-title">
+  <div class="wrap faq-grid">
+    <div class="faq-left">
+      <p class="eyebrow rv">FAQ</p>
+      <h2 class="display rv" id="faq-title">Questions owners usually ask.</h2>
+      <p class="lead rv" style="--d:.06s">Short version: tell me what you need and you'll get the price, the timeline and a straight answer. No pressure either way.</p>
+      <button class="tlink rv" style="--d:.1s" type="button" data-copy="tanishk.irl" data-label="Ask me on Discord" data-copied="Copied. Ask away"><span class="btn-label">Ask me on Discord</span> <svg aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
     </div>
-    <div class="rv">
-      <div class="q open">
-        <button aria-expanded="true">What should I send to get started?<span class="pm" aria-hidden="true">+</span></button>
-        <div class="qa"><div><p>A short description of what you want, any examples you like, and when you need it. Screenshot of another bot or server you like beats a paragraph. Rough is fine — I'll ask the rest.</p></div></div>
-      </div>
-      <div class="q">
-        <button aria-expanded="false">Do you actually know tier testing, or is it just a queue bot?<span class="pm" aria-hidden="true">+</span></button>
-        <div class="qa"><div><p>Both. I built <b>PvPLeague</b> — per-gamemode waitlists for 11 modes, private testing channels, player profiles and kit cooldowns. If your tier system needs custom rules per mode, that's the normal case, not an edge case.</p></div></div>
-      </div>
-      <div class="q">
-        <button aria-expanded="false">How big are the servers you've worked on?<span class="pm" aria-hidden="true">+</span></button>
-        <div class="qa"><div><p>I've worked with <b>100+ Discord servers</b>, and I was an <b>admin on a 40,000-member community</b>. Small creator servers and large communities both — the systems just get more paranoid as they grow.</p></div></div>
-      </div>
-      <div class="q">
-        <button aria-expanded="false">What do you work with?<span class="pm" aria-hidden="true">+</span></button>
-        <div class="qa"><div><p>Python and discord.py for bots, Skript and Paper 1.21.1 for Minecraft servers, SQLite where data needs to persist, and HTML/CSS/JavaScript for websites.</p></div></div>
-      </div>
-      <div class="q">
-        <button aria-expanded="false">How do we talk?<span class="pm" aria-hidden="true">+</span></button>
-        <div class="qa"><div><p>Discord or email — whichever is easier. My Discord username is <b>tanishk_exe</b> and my email is in the contact section below. I don't run a public server for commissions; you DM me directly.</p></div></div>
-      </div>
+
+    <div class="faq-list rv">
+      <details class="faq-item" open>
+        <summary>How much does a bot cost?<span class="fi" aria-hidden="true"></span></summary>
+        <div class="faq-a">Depends on scope. A focused feature or a ticket system is a smaller job; a full multi-module bot like ALPvP's is a bigger project. DM me what you need and you'll get a fixed quote, no obligation.</div>
+      </details>
+      <details class="faq-item">
+        <summary>How long will it take?<span class="fi" aria-hidden="true"></span></summary>
+        <div class="faq-a">Smaller features and server setups can go live in days. Full bots get a realistic deadline before I start. I'd rather give you a real date than a fast one.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Do you work with smaller servers?<span class="fi" aria-hidden="true"></span></summary>
+        <div class="faq-a">Yes. I've worked with 100+ Discord servers, from fresh launches to a 40,000-member community. If you care about your server, size doesn't matter.</div>
+      </details>
+      <details class="faq-item">
+        <summary>What do you build with?<span class="fi" aria-hidden="true"></span></summary>
+        <div class="faq-a">Python (discord.py, SQLite) for bots. Paper, Skript and custom plugins for Minecraft. Hand-written HTML, CSS and JS for stores and sites. No page-builder templates, no bloated dependencies.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Can we talk in Hindi?<span class="fi" aria-hidden="true"></span></summary>
+        <div class="faq-a">Bilkul. English, Hindi ya Hinglish, jo comfortable ho.</div>
+      </details>
+      <details class="faq-item">
+        <summary>What happens after launch?<span class="fi" aria-hidden="true"></span></summary>
+        <div class="faq-a">You get full command documentation and setup notes. If you want ongoing tweaks and new features later, maintenance can be added as a monthly arrangement.</div>
+      </details>
+      <details class="faq-item">
+        <summary>How do I start?<span class="fi" aria-hidden="true"></span></summary>
+        <div class="faq-a">Copy my Discord (tanishk.irl) and send a DM with what you need. If I'm not the right fit, I'll tell you straight.</div>
+      </details>
     </div>
   </div>
 </section>
 
-<!-- ================= CONTACT ================= -->
-<section class="sec contact" id="contact">
+<!-- ================= FINAL CTA ================= -->
+<section class="cta" id="contact" aria-labelledby="cta-title">
   <div class="wrap">
-    <div class="mono-label rv">07 — Contact</div>
-    <h2 class="rv">Have a server<br>to <span class="serif-it">run?</span></h2>
-
-    <div class="contact-grid">
-      <div class="rv">
-        <p class="lead">Tell me what you're building — a bot, a tier-testing system, a Minecraft SMP, or a page for your community. I'll reply with questions, a plan, and a quote.</p>
-        <p style="margin-top:1.8rem">
-          <a class="mail-link" href="mailto:workwithtanishkbhardwaj@gmail.com?subject=Project%20inquiry%20—%20Discord%20%2F%20Minecraft">workwithtanishkbhardwaj@gmail.com</a>
-        </p>
-        <div style="display:flex;gap:.8rem;flex-wrap:wrap;margin-top:2rem">
-          <a class="btn pri" href="mailto:workwithtanishkbhardwaj@gmail.com?subject=Project%20inquiry%20—%20Discord%20%2F%20Minecraft">Email me <span class="arr">→</span></a>
-          <a class="btn mag" href="#top" style="color:var(--ink);border-color:var(--ink)">Back to top ↑</a>
+    <p class="eyebrow rv">Let's talk</p>
+    <h2 class="rv" id="cta-title">Your server is one DM away from running itself.</h2>
+    <div class="cta-grid">
+      <div class="cta-copy rv" style="--d:.06s">
+        <p>Tell me what's broken or what you want built. You'll get a straight answer and a fixed quote. No forms, no calls, no fluff.</p>
+        <div class="cta-actions">
+          <button class="btn btn-ink btn-lg" type="button" data-copy="tanishk.irl" data-label="Copy Discord · tanishk.irl" data-copied="Copied. Now paste it in Discord">
+            <svg aria-hidden="true"><use href="#i-copy"/></svg><span class="btn-label">Copy Discord · tanishk.irl</span>
+          </button>
+          <a class="cta-mail" href="mailto:workwithtanishkbhardwaj@gmail.com">workwithtanishkbhardwaj@gmail.com</a>
         </div>
-        <p class="contact-alt">Based in India (IST) · Clients worldwide · Usually replies within a day</p>
       </div>
-
-      <div class="contact-card tilt rv" style="--d:.12s">
-        <div class="glare"></div>
-        <div class="t">Fastest way to reach me — Discord</div>
-        <div class="dc-row">
-          <div class="u"><span>Discord username</span>tanishk_exe</div>
-          <button class="copy-btn" id="copyBtn" type="button">Copy</button>
-        </div>
-        <div class="toast" id="toast" role="status" aria-live="polite"></div>
-        <p style="margin:0;color:var(--mute-on-paper);font-size:.92rem">Add me and send a DM with what you need. No server to join, no ticket queue — you talk to me directly.</p>
+      <div class="book rv" style="--d:.12s" aria-label="Booking open for January 2027, limited slots, solo run">
+        <span class="book-k">Booking open</span>
+        <span class="book-big">Jan 2027</span>
+        <span class="book-sub">Limited slots · solo run</span>
       </div>
     </div>
+    <p class="cta-small rv" style="--d:.16s">Solo by design. A few projects at a time, each one done properly.</p>
   </div>
 </section>
 
 </main>
 
-<footer>
+<!-- ================= FOOTER ================= -->
+<footer class="foot">
   <div class="wrap">
-    <span>© 2026 Tanishk Bhardwaj — T07 PRIME</span>
-    <span class="foot-mono">Discord bots · Tier testing · Minecraft · Web</span>
-    <a href="#top">Back to top ↑</a>
+    <div class="foot-top">
+      <div class="foot-brand">
+        <span class="sq" aria-hidden="true"></span>
+        <div>
+          <div class="foot-name">Tanishk Bhardwaj</div>
+          <div class="foot-tag">Discord bots · Server ops · Minecraft · Web</div>
+        </div>
+      </div>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="#services">Services</a>
+        <a href="#work">Work</a>
+        <a href="#process">Process</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="foot-contact">
+        <button type="button" data-copy="tanishk.irl" data-label="Discord: tanishk.irl" data-copied="Copied ✓">Discord: tanishk.irl</button>
+        <a href="mailto:workwithtanishkbhardwaj@gmail.com">workwithtanishkbhardwaj@gmail.com</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Tanishk Bhardwaj. All rights reserved.</span>
+      <span>Hand-built with plain HTML, CSS &amp; JS. No template.</span>
+    </div>
   </div>
 </footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<!-- toast -->
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <svg aria-hidden="true"><use href="#i-check"/></svg><span id="toastText"></span>
+</div>
+
 <script>
 (function(){
-  "use strict";
-  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var finePointer = window.matchMedia("(pointer: fine)").matches;
-  var $ = function(s, c){ return Array.prototype.slice.call((c||document).querySelectorAll(s)); };
+  'use strict';
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---------- Live IST clock ---------- */
-  var clock = document.getElementById("clock");
-  function tickClock(){
-    try{
-      clock.textContent = new Date().toLocaleTimeString("en-IN",{timeZone:"Asia/Kolkata",hour12:false});
-    }catch(e){ clock.textContent = new Date().toLocaleTimeString(); }
-  }
-  tickClock(); setInterval(tickClock, 1000);
-
-  /* ---------- Marquee: duplicate for seamless loop ---------- */
-  var mq = document.getElementById("mqTrack");
-  if(mq) mq.innerHTML += mq.innerHTML;
-
-  /* ---------- Nav scroll state ---------- */
-  var nav = document.getElementById("nav");
-  function onScrollNav(){ nav.classList.toggle("sc", window.scrollY > 40); }
-  window.addEventListener("scroll", onScrollNav, {passive:true}); onScrollNav();
-
-  /* ---------- Reveal on scroll ---------- */
-  var revealEls = $(".rv");
-  if("IntersectionObserver" in window && !reduced){
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); }
-      });
-    }, {threshold:.12, rootMargin:"0px 0px -6% 0px"});
-    revealEls.forEach(function(el){ io.observe(el); });
-  } else {
-    revealEls.forEach(function(el){ el.classList.add("in"); });
-  }
-
-  /* ---------- Counters ---------- */
-  function animateCount(el){
-    var to = parseInt(el.getAttribute("data-count"),10) || 0;
-    if(reduced){ el.textContent = to; return; }
-    var start = null, dur = 1400;
-    function frame(ts){
-      if(!start) start = ts;
-      var p = Math.min((ts-start)/dur, 1);
-      el.textContent = Math.round(to * (1 - Math.pow(1-p, 4)));
-      if(p < 1) requestAnimationFrame(frame);
+  /* nav background + reading progress */
+  var nav = document.getElementById('nav');
+  var progress = document.getElementById('progress');
+  function onScroll(){
+    nav.classList.toggle('scrolled', window.scrollY > 16);
+    if(progress){
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      progress.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0) + ')';
     }
-    requestAnimationFrame(frame);
   }
-  var counters = $("[data-count]");
-  if("IntersectionObserver" in window && !reduced){
+  window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('resize', onScroll);
+  onScroll();
+
+  /* mobile menu */
+  var menuBtn = document.getElementById('menuBtn');
+  function closeMenu(){
+    nav.classList.remove('open');
+    menuBtn.setAttribute('aria-expanded','false');
+    menuBtn.setAttribute('aria-label','Open menu');
+  }
+  menuBtn.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  });
+  document.querySelectorAll('#navLinks a').forEach(function(a){ a.addEventListener('click', closeMenu); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeMenu(); });
+  window.addEventListener('resize', function(){ if(window.innerWidth > 900) closeMenu(); });
+
+  /* reveal on scroll */
+  var rv = document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window && !reduce){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, {threshold:.08, rootMargin:'0px 0px -4% 0px'});
+    rv.forEach(function(el){ io.observe(el); });
+  } else {
+    rv.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  /* count-up numbers */
+  var counters = document.querySelectorAll('[data-count]');
+  if(reduce || !('IntersectionObserver' in window)){
+    counters.forEach(function(el){ el.textContent = el.dataset.count; });
+  } else {
+    counters.forEach(function(el){ el.textContent = '0'; });
     var cio = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        if(e.isIntersecting){ animateCount(e.target); cio.unobserve(e.target); }
+      entries.forEach(function(en){
+        if(!en.isIntersecting) return;
+        var el = en.target;
+        cio.unobserve(el);
+        var target = parseInt(el.dataset.count, 10) || 0;
+        var dur = 1300, start = null;
+        function tick(now){
+          if(start === null) start = now;
+          var p = Math.min(1, (now - start) / dur);
+          var e = 1 - Math.pow(1 - p, 3);
+          el.textContent = Math.round(target * e);
+          if(p < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
       });
     }, {threshold:.5});
     counters.forEach(function(el){ cio.observe(el); });
-  } else { counters.forEach(animateCount); }
-
-  /* ---------- Process progress line ---------- */
-  var steps = document.getElementById("steps");
-  function onSteps(){
-    if(!steps) return;
-    var r = steps.getBoundingClientRect();
-    var p = (window.innerHeight * .82 - r.top) / (r.height + window.innerHeight * .25);
-    p = Math.max(0, Math.min(1, p));
-    steps.style.setProperty("--pr", p);
-  }
-  window.addEventListener("scroll", onSteps, {passive:true}); onSteps();
-
-  /* ---------- 3D tilt cards ---------- */
-  if(finePointer && !reduced){
-    $(".tilt").forEach(function(card){
-      card.addEventListener("pointermove", function(e){
-        var r = card.getBoundingClientRect();
-        var px = (e.clientX - r.left) / r.width;
-        var py = (e.clientY - r.top) / r.height;
-        card.style.transform = "perspective(1100px) rotateX(" + ((0.5-py)*9) + "deg) rotateY(" + ((px-0.5)*11) + "deg)";
-        card.style.setProperty("--gx", (px*100) + "%");
-        card.style.setProperty("--gy", (py*100) + "%");
-      });
-      card.addEventListener("pointerleave", function(){
-        card.style.transition = "transform .5s cubic-bezier(.2,.9,.3,1)";
-        card.style.transform = "";
-        setTimeout(function(){ card.style.transition = ""; }, 500);
-      });
-    });
   }
 
-  /* ---------- Hero 3D scene follows mouse ---------- */
-  var hero = document.getElementById("hero");
-  var scene3d = document.getElementById("scene3d");
-  if(hero && scene3d && finePointer && !reduced){
-    var tx = 0, ty = 0, cx = 0, cy = 0;
-    hero.addEventListener("pointermove", function(e){
-      var r = hero.getBoundingClientRect();
-      tx = ((e.clientX - r.left) / r.width - .5) * 16;
-      ty = ((e.clientY - r.top) / r.height - .5) * -10;
-    });
-    hero.addEventListener("pointerleave", function(){ tx = 0; ty = 0; });
-    (function animScene(){
-      cx += (tx - cx) * .06; cy += (ty - cy) * .06;
-      scene3d.style.transform = "rotateY(" + cx + "deg) rotateX(" + cy + "deg)";
-      requestAnimationFrame(animScene);
-    })();
+  /* copy Discord username + toast */
+  var toast = document.getElementById('toast');
+  var toastText = document.getElementById('toastText');
+  var toastTimer;
+  function showToast(msg){
+    toastText.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 3000);
   }
-
-  /* ---------- FAQ ---------- */
-  $(".q").forEach(function(q){
-    var btn = q.querySelector("button");
-    btn.addEventListener("click", function(){
-      var open = q.classList.toggle("open");
-      btn.setAttribute("aria-expanded", open ? "true" : "false");
-    });
-  });
-
-  /* ---------- Copy Discord username ---------- */
-  var copyBtn = document.getElementById("copyBtn");
-  var toast = document.getElementById("toast");
-  copyBtn.addEventListener("click", function(){
-    function done(ok){
-      toast.textContent = ok ? "Copied — tanishk_exe. See you in DMs." : "My Discord username is: tanishk_exe";
-      copyBtn.textContent = "Copied ✓";
-      setTimeout(function(){ copyBtn.textContent = "Copy"; }, 2200);
+  function legacyCopy(text){
+    try{
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly','');
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.focus(); ta.select(); ta.setSelectionRange(0, text.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    }catch(err){ return false; }
+  }
+  function copyText(text){
+    if(navigator.clipboard && window.isSecureContext){
+      return navigator.clipboard.writeText(text).then(function(){ return true; }).catch(function(){ return legacyCopy(text); });
     }
-    if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText("tanishk_exe").then(function(){ done(true); }, function(){ done(false); });
-    } else { done(false); }
-  });
-
-  /* ---------- GSAP: hero intro + horizontal work ---------- */
-  if(window.gsap && !reduced){
-    gsap.registerPlugin(ScrollTrigger);
-
-    gsap.from(".hero h1 [data-line]", {
-      y: 70, opacity: 0, duration: .9, ease: "power4.out", stagger: .1, delay: .05
-    });
-    gsap.from(".hero-sub, .hero-proof, .hero-ctas", {
-      y: 22, opacity: 0, duration: .7, ease: "power3.out", stagger: .09, delay: .35
-    });
-    /* opacity only — the mouse loop owns this element's transform */
-    gsap.from("#scene3d", { opacity: 0, duration: 1, ease: "power2.out", delay: .5 });
-
-    /* safety: never leave hero content stuck faded if anything stalls */
-    setTimeout(function(){
-      gsap.killTweensOf(".hero-sub, .hero-proof, .hero-ctas, #scene3d, .hero h1 [data-line]");
-      gsap.set(".hero-sub, .hero-proof, .hero-ctas, .hero h1 [data-line]", {clearProps: "opacity,transform"});
-      gsap.set("#scene3d", {clearProps: "opacity"});
-    }, 3000);
-
-    var mm = gsap.matchMedia();
-    mm.add("(min-width: 901px)", function(){
-      var track = document.getElementById("track");
-      var pin = document.getElementById("workPin");
-      var progress = document.getElementById("workProgress");
-      var hint = document.getElementById("workHint");
-      function dist(){ return Math.max(0, track.scrollWidth - window.innerWidth + 48); }
-      var tween = gsap.to(track, {
-        x: function(){ return -dist(); },
-        ease: "none",
-        scrollTrigger: {
-          trigger: "#work",
-          start: "top top",
-          end: function(){ return "+=" + dist(); },
-          pin: true,
-          scrub: 1,
-          invalidateOnRefresh: true,
-          onUpdate: function(self){
-            if(progress) progress.style.transform = "scaleX(" + self.progress + ")";
-            if(hint) hint.textContent = self.progress > .97 ? "← That's all of it" : "Scrolling… " + Math.round(self.progress*100) + "%";
-          }
+    return Promise.resolve(legacyCopy(text));
+  }
+  document.querySelectorAll('[data-copy]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var text = btn.getAttribute('data-copy');
+      copyText(text).then(function(ok){
+        if(!ok){ showToast('Copy failed. My Discord is tanishk.irl'); return; }
+        showToast('Copied "' + text + '". Paste it in Discord and say hi.');
+        var label = btn.querySelector('.btn-label');
+        if(label && btn.dataset.label){
+          if(!btn.dataset.orig) btn.dataset.orig = label.textContent;
+          label.textContent = btn.dataset.copied || 'Copied!';
+          btn.classList.add('copied');
+          clearTimeout(btn._t);
+          btn._t = setTimeout(function(){
+            label.textContent = btn.dataset.orig;
+            btn.classList.remove('copied');
+          }, 2400);
         }
       });
-      /* subtle parallax inside cards while travelling */
-      gsap.utils.toArray(".wcard .wviz").forEach(function(viz){
-        gsap.fromTo(viz, {y: 14}, {
-          y: -14, ease: "none",
-          scrollTrigger: { trigger: viz, containerAnimation: tween, start: "left right", end: "right left", scrub: true }
-        });
-      });
-      return function(){ if(hint) hint.textContent = "Scroll to explore →"; };
     });
+  });
+
+  /* status line: cycles under the hero stage (3D) / code card (fallback) */
+  var lines = document.querySelectorAll('.tickMsg');
+  if(lines.length && !reduce){
+    var events = [
+      'automod blocked a scam link in #general',
+      'ticket #0142 closed → transcript saved',
+      'Discord ↔ Minecraft link verified',
+      'giveaway ended → winners announced',
+      'raid mode armed → new joins screened',
+      'rank card rendered for level up'
+    ];
+    var ti = 1;
+    setInterval(function(){
+      ti = (ti + 1) % events.length;
+      lines.forEach(function(line){
+        line.textContent = events[ti];
+        line.classList.remove('in');
+        void line.offsetWidth;
+        line.classList.add('in');
+      });
+    }, 3600);
   }
 
-  /* ---------- Three.js hero background ---------- */
-  (function initWebGL(){
-    var canvas = document.getElementById("webgl");
-    if(!canvas || !window.THREE || reduced) return;
-    var renderer;
-    try{
-      renderer = new THREE.WebGLRenderer({canvas: canvas, antialias: true, alpha: true});
-    }catch(e){ return; }
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
 
-    var scene = new THREE.Scene();
-    scene.fog = new THREE.Fog(0x0d0d10, 18, 46);
-    var camera = new THREE.PerspectiveCamera(55, 1, .1, 120);
-    camera.position.set(0, 2.2, 14);
 
-    /* perspective grid floor */
-    var grid = new THREE.GridHelper(80, 64, 0xff4d00, 0x2a2a33);
-    grid.material.transparent = true;
-    grid.material.opacity = .35;
-    grid.position.y = -3.4;
-    scene.add(grid);
-
-    /* main wireframe structure, right side */
-    var hero3d = new THREE.Group();
-    var ico = new THREE.Mesh(
-      new THREE.IcosahedronGeometry(2.15, 1),
-      new THREE.MeshBasicMaterial({color: 0xff4d00, wireframe: true, transparent: true, opacity: .34})
-    );
-    hero3d.add(ico);
-    var inner = new THREE.Mesh(
-      new THREE.IcosahedronGeometry(1.15, 0),
-      new THREE.MeshBasicMaterial({color: 0xf4f1ea, wireframe: true, transparent: true, opacity: .2})
-    );
-    hero3d.add(inner);
-    hero3d.position.set(7.6, 1.1, -3);
-    scene.add(hero3d);
-
-    /* floating cubes */
-    var cubes = [];
-    var cubeGeo = new THREE.BoxGeometry(.32, .32, .32);
-    for(var i = 0; i < 16; i++){
-      var m = new THREE.MeshBasicMaterial({
-        color: i % 5 === 0 ? 0xff4d00 : 0x8f8f9a,
-        wireframe: true, transparent: true, opacity: i % 5 === 0 ? .55 : .28
-      });
-      var c = new THREE.Mesh(cubeGeo, m);
-      /* keep cubes right + low so they never cross the headline */
-      c.position.set(1.5 + Math.random()*10, -4.2 + Math.random()*4.6, (Math.random()-.5)*10 - 3);
-      c.rotation.set(Math.random()*3, Math.random()*3, 0);
-      c.userData = {rs: (Math.random()-.5)*.012, fs: Math.random()*.9+.4, ph: Math.random()*6.28, y: c.position.y};
-      cubes.push(c); scene.add(c);
-    }
-
-    /* particle field */
-    var pCount = 650;
-    var pos = new Float32Array(pCount * 3);
-    for(var j = 0; j < pCount; j++){
-      pos[j*3]   = (Math.random()-.5)*34;
-      pos[j*3+1] = (Math.random()-.5)*15;
-      pos[j*3+2] = (Math.random()-.5)*18 - 4;
-    }
-    var pGeo = new THREE.BufferGeometry();
-    pGeo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
-    var points = new THREE.Points(pGeo, new THREE.PointsMaterial({
-      color: 0xbdbdc8, size: .045, transparent: true, opacity: .55
-    }));
-    scene.add(points);
-
-    function resize(){
-      var w = hero.clientWidth, h = hero.clientHeight;
-      renderer.setSize(w, h, false);
-      camera.aspect = w / h;
-      /* keep structure off the headline on small screens */
-      hero3d.position.x = window.innerWidth < 760 ? 2.6 : 7.6;
-      hero3d.position.y = window.innerWidth < 760 ? 3.2 : 1.1;
-      camera.updateProjectionMatrix();
-    }
-    resize();
-    window.addEventListener("resize", resize);
-
-    var mx = 0, my = 0, active = true;
-    window.addEventListener("pointermove", function(e){
-      mx = (e.clientX / window.innerWidth - .5) * 2;
-      my = (e.clientY / window.innerHeight - .5) * 2;
-    }, {passive:true});
-
-    if("IntersectionObserver" in window){
-      new IntersectionObserver(function(en){ active = en[0].isIntersecting; }, {threshold: 0}).observe(hero);
-    }
-
-    var t = 0;
-    (function loop(){
-      requestAnimationFrame(loop);
-      if(!active) return;
-      t += .008;
-      ico.rotation.y += .0032; ico.rotation.x += .0016;
-      inner.rotation.y -= .005; inner.rotation.z += .002;
-      hero3d.position.y += Math.sin(t * 1.4) * .0022;
-      cubes.forEach(function(c){
-        c.rotation.x += c.userData.rs; c.rotation.y += c.userData.rs * 1.3;
-        c.position.y = c.userData.y + Math.sin(t * c.userData.fs + c.userData.ph) * .35;
-      });
-      points.rotation.y = t * .012;
-      /* scroll: dip the camera as hero leaves */
-      var scrollP = Math.min(1, window.scrollY / Math.max(1, hero.clientHeight));
-      camera.position.x += (mx * 1.6 - camera.position.x) * .045;
-      camera.position.y += ((2.2 - my * .9 - scrollP * 2.4) - camera.position.y) * .045;
-      camera.lookAt(camera.position.x * .35, .2, -4);
-      grid.position.z = (t * 1.2) % 1.25; /* slow forward drift */
-      renderer.render(scene, camera);
-    })();
-  })();
 })();
 </script>
 </body>
