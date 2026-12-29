@@ -10,10 +10,10 @@
 <meta property="og:url" content="https://tanishk.runs-on.dev/">
 <meta property="og:site_name" content="Tanishk Bhardwaj">
 <meta property="og:title" content="Tanishk Bhardwaj — I build the bot. I run the server. You grow the community.">
-<meta property="og:description" content="Custom Discord bots, server management, Minecraft tooling and creator marketing. ALPvP.net · CloudMC · Sponsify. DM tanishk.irl for a fixed quote.">
+<meta property="og:description" content="I build Discord bots in Python and run servers end to end. ALPvP.net, CloudMC, Sponsify. DM tanishk.irl and I'll give you a straight answer and a fixed quote.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Tanishk Bhardwaj — Discord Bot Developer &amp; Network Manager">
-<meta name="twitter:description" content="Custom Discord bots, server ops, Minecraft tooling and creator marketing. DM tanishk.irl.">
+<meta name="twitter:description" content="I build custom Discord bots and run Minecraft networks end to end. DM tanishk.irl.">
 <meta property="og:image" content="https://tanishk.runs-on.dev/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -29,10 +29,10 @@
 {"@context":"https://schema.org","@graph":[
 {"@type":"Person","name":"Tanishk Bhardwaj","alternateName":"T07","jobTitle":"Discord Bot Developer, Network & Staff Manager","email":"mailto:workwithtanishkbhardwaj@gmail.com","knowsAbout":["Discord bots","discord.py","Python","SQLite","Minecraft servers","Paper","Skript","Network management","Staff management","Community marketing"],"description":"Discord bot developer and network manager. Network & Staff Manager at ALPvP.net, managing everything in-game and on Discord, and builder of its custom bot. Owner of CloudMC, marketing manager at Sponsify."},
 {"@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"How much does a bot cost?","acceptedAnswer":{"@type":"Answer","text":"Depends on scope. A focused feature or a ticket system is a smaller job; a full multi-module bot like ALPvP's is a bigger project. DM tanishk.irl with what you need and you'll get a fixed quote, no obligation."}},
-{"@type":"Question","name":"How long will it take?","acceptedAnswer":{"@type":"Answer","text":"Smaller features and server setups can go live in days. Full bots get a realistic deadline before I start."}},
-{"@type":"Question","name":"Do you work with smaller servers?","acceptedAnswer":{"@type":"Answer","text":"Yes. I've worked with 100+ Discord servers, from fresh launches to a 40,000-member community."}},
-{"@type":"Question","name":"How do I start?","acceptedAnswer":{"@type":"Answer","text":"Copy my Discord (tanishk.irl) and send a DM with what you need. If I'm not the right fit, I'll tell you straight."}}
+{"@type":"Question","name":"How much does a bot cost?","acceptedAnswer":{"@type":"Answer","text":"It depends on how much you need. One feature or a ticket system is a small job; a bot like ALPvP's with 26 modules is a much bigger one. DM me what you have in mind and you'll get a fixed quote, no strings attached."}},
+{"@type":"Question","name":"How long will it take?","acceptedAnswer":{"@type":"Answer","text":"Small features and server setups can be live in a few days. For a full bot I give you a real date before I start. I'd rather be honest than fast."}},
+{"@type":"Question","name":"Do you work with smaller servers?","acceptedAnswer":{"@type":"Answer","text":"Yes. I've worked with 100+ Discord servers, from ones that just launched to a 40,000-member community. If your server matters to you, the size doesn't matter to me."}},
+{"@type":"Question","name":"How do I start?","acceptedAnswer":{"@type":"Answer","text":"Copy my Discord (tanishk.irl) and DM me what you need. If I'm not the right person for it, I'll tell you straight away."}}
 ]}
 ]}
 </script>
@@ -45,7 +45,7 @@
   /* Mineral & Cobalt — three flat inks, nothing else */
   --paper:#edf0eb; --paper-2:#e2e8e1;
   --ink:#0b0f0d; --ink-2:#131916; --ink-3:#1b231f;
-  --tx:#0d1210; --tx-2:#3d4842; --tx-3:#66726b;
+  --tx:#0d1210; --tx-2:#3d4842; --tx-3:#5a665f;
   --bone:#edf0eb; --d-tx:#f1f4ef; --d-2:#b3bfb8; --d-3:#7e8b84;
   --acc:#2a44ff; --acc-hi:#93a5ff; --acc-deep:#1c31d8;
   --green:#12a35b; --green-hi:#6fe39b;
@@ -68,6 +68,8 @@ ul{list-style:none}
 i,em{font-style:normal}
 ::selection{background:var(--acc);color:#fff}
 :focus-visible{outline:2px solid var(--acc-deep);outline-offset:4px;border-radius:3px}
+.dark :focus-visible,.foot :focus-visible{outline-color:var(--acc-hi)}
+.cta :focus-visible{outline-color:#fff}
 svg{display:block}
 .wrap{max-width:1280px;margin:0 auto;padding-inline:var(--pad)}
 .sq{width:10px;height:10px;background:var(--acc);flex:none}
@@ -105,15 +107,17 @@ svg{display:block}
 .nav-links a::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1.5px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
 .nav-links a:hover{color:var(--ink)}
 .nav-links a:hover::after{transform:scaleX(1)}
+.nav-links a[aria-current="true"]{color:var(--ink)}
+.nav-links a[aria-current="true"]::after{transform:scaleX(1)}
 .nav-right{display:flex;align-items:center;gap:18px;flex:none}
 .nav-status{display:inline-flex;align-items:center;gap:8px;font:500 10.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--tx-2);white-space:nowrap}
 .nav-status i{width:6px;height:6px;border-radius:50%;background:var(--green)}
-.menu-btn{display:none;width:40px;height:40px;border:1.5px solid var(--line-strong);border-radius:8px;position:relative;flex:none}
-.menu-btn span{position:absolute;left:10px;right:10px;height:1.8px;background:var(--ink);transition:transform .3s var(--ease),top .3s var(--ease)}
-.menu-btn span:nth-child(1){top:15px}
-.menu-btn span:nth-child(2){top:22px}
-.nav.open .menu-btn span:nth-child(1){top:19px;transform:rotate(45deg)}
-.nav.open .menu-btn span:nth-child(2){top:19px;transform:rotate(-45deg)}
+.menu-btn{display:none;width:44px;height:44px;border:1.5px solid var(--line-strong);border-radius:8px;position:relative;flex:none}
+.menu-btn span{position:absolute;left:11px;right:11px;height:1.8px;background:var(--ink);transition:transform .3s var(--ease),top .3s var(--ease)}
+.menu-btn span:nth-child(1){top:17px}
+.menu-btn span:nth-child(2){top:24px}
+.nav.open .menu-btn span:nth-child(1){top:20px;transform:rotate(45deg)}
+.nav.open .menu-btn span:nth-child(2){top:20px;transform:rotate(-45deg)}
 
 /* ============ HERO ============ */
 .hero{position:relative;padding:clamp(118px,13.5vh,156px) 0 clamp(48px,6vh,72px);overflow:clip;background:var(--paper) var(--dots) 0 0/26px 26px}
@@ -397,6 +401,18 @@ a.tag-line svg{width:11px;height:11px}
 .copied{opacity:.82}
 
 /* ============ RESPONSIVE ============ */
+.hero-sub,.lead,.stat-d,.svc-d p,.case-copy p,.ledger-row dd,.caso-desc,.ticks li,.step p,.faq-a,.cta-copy p{text-wrap:pretty}
+@media (pointer:coarse),(max-width:640px){
+  .tlink{position:relative}
+  .tlink::after{content:"";position:absolute;left:-8px;right:-8px;top:-12px;bottom:-12px}
+  .brand{min-height:44px}
+  .nav .btn,.menu-btn{min-height:44px}
+  .foot-links{gap:0 24px}
+  .foot-links a{display:inline-flex;align-items:center;min-height:44px}
+  .foot-contact{gap:0}
+  .foot-contact button,.foot-contact a{display:inline-flex;align-items:center;min-height:44px}
+  .cta-mail{display:inline-flex;align-items:center;min-height:44px}
+}
 @media (max-width:1320px){.hero-side{display:none}}
 @media (max-width:1120px){.nav-status{display:none}}
 @media (max-width:1020px){
@@ -534,14 +550,14 @@ a.tag-line svg{width:11px;height:11px}
 
     <div class="hero-grid">
       <div class="hero-copy anim a4">
-        <p class="hero-sub">I'm <strong>Tanishk Bhardwaj</strong>, aka T07. At <strong>ALPvP.net</strong> I'm the Network &amp; Staff Manager: I built their custom Python bot and I run everything in&#8209;game and on Discord. I also own <strong>CloudMC</strong> and handle marketing for <strong>Sponsify</strong>'s 5,000+ creator network. Before this: 100+ Discord servers and a 40,000-member community.</p>
+        <p class="hero-sub">I'm <strong>Tanishk Bhardwaj</strong>, T07 on Discord. At <strong>ALPvP.net</strong> I'm the Network &amp; Staff Manager: I look after everything in&#8209;game and on Discord, from the staff team to player support. Existing bots couldn't do what we needed, so I wrote our custom Python bot myself. Outside ALPvP I own <strong>CloudMC</strong> and run marketing for <strong>Sponsify</strong>'s 5,000+ creator network. I've worked on 100+ Discord servers so far, including a 40,000-member community.</p>
         <div class="hero-cta">
           <button class="btn btn-ink btn-lg" type="button" data-copy="tanishk.irl" data-label="Copy Discord · tanishk.irl" data-copied="Copied. Now paste it in Discord">
             <svg aria-hidden="true"><use href="#i-copy"/></svg><span class="btn-label">Copy Discord · tanishk.irl</span>
           </button>
           <a class="btn btn-line btn-lg" href="#work">See what I've built <svg aria-hidden="true"><use href="#i-arrow-down"/></svg></a>
         </div>
-        <p class="hero-note">No forms. No sales calls. Just a DM. <a href="mailto:workwithtanishkbhardwaj@gmail.com">or email me</a></p>
+        <p class="hero-note">DM is the fastest way to reach me. <a href="mailto:workwithtanishkbhardwaj@gmail.com">Or send an email</a> if you prefer.</p>
       </div>
 
       <div class="hero-deck anim a5" id="heroDeck">
@@ -579,22 +595,22 @@ a.tag-line svg{width:11px;height:11px}
     <div class="stat rv">
       <div class="stat-n"><b data-count="100">100</b><i>+</i></div>
       <div class="stat-l">Discord servers</div>
-      <p class="stat-d">worked with across bots, setups and server management</p>
+      <p class="stat-d">servers I've written bots for, set up or managed</p>
     </div>
     <div class="stat rv" style="--d:.06s">
       <div class="stat-n"><b data-count="40">40</b><i>K</i></div>
       <div class="stat-l">member community</div>
-      <p class="stat-d">served as an admin in a 40,000-member community</p>
+      <p class="stat-d">I was an admin in a community this size</p>
     </div>
     <div class="stat rv" style="--d:.12s">
       <div class="stat-n"><b data-count="5">5</b><i>K+</i></div>
       <div class="stat-l">creator network</div>
-      <p class="stat-d">Sponsify's community, where I run marketing with big creators</p>
+      <p class="stat-d">Sponsify's creator community, where I run marketing</p>
     </div>
     <div class="stat rv" style="--d:.18s">
       <div class="stat-n"><b data-count="26">26</b></div>
       <div class="stat-l">modules live</div>
-      <p class="stat-d">inside the ALPvP.net bot I built, backed by 38 database tables</p>
+      <p class="stat-d">in the ALPvP.net bot I built, on 38 database tables</p>
     </div>
   </div>
 </section>
@@ -604,9 +620,9 @@ a.tag-line svg{width:11px;height:11px}
   <div class="wrap svc-grid">
     <aside class="svc-aside">
       <p class="eyebrow rv">What I do</p>
-      <h2 class="display rv" id="svc-title">One person for the parts nobody wants to babysit.</h2>
-      <p class="lead rv" style="--d:.06s">Most owners don't need another dev who disappears after the invoice. They need someone who can build the bot, set up the server, wire Minecraft into Discord and keep it running.</p>
-      <p class="lead rv" style="--d:.1s">That's been my job at ALPvP.net, CloudMC and beyond.</p>
+      <h2 class="display rv" id="svc-title">I build the bot and run the server, so you don't have to.</h2>
+      <p class="lead rv" style="--d:.06s">Most owners don't want to chase a dev for weeks after paying them. They want someone who can write the bot, set up Discord, connect Minecraft to it and fix things when they break.</p>
+      <p class="lead rv" style="--d:.1s">That's been my job at ALPvP.net and CloudMC, and it's what I do for the people who DM me.</p>
       <button class="tlink rv" style="--d:.14s" type="button" data-copy="tanishk.irl" data-label="Not sure what you need? DM me" data-copied="Copied. See you in DMs"><span class="btn-label">Not sure what you need? DM me</span> <svg aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
     </aside>
 
@@ -615,7 +631,7 @@ a.tag-line svg{width:11px;height:11px}
         <span class="svc-n">01</span>
         <div class="svc-t"><h3>Custom Discord bots</h3>
           <div class="svc-d">
-            <p>From a single feature to a full community bot like ALPvP's: tickets, automod, logs, giveaways, leveling, temp voice, account linking and whatever else your server needs.</p>
+            <p>One feature or a whole bot like ALPvP's: tickets, automod, logs, giveaways, levels, temp voice, account linking. If your server needs it, I can probably build it.</p>
             <div class="svc-tags"><span>Python</span><span>discord.py</span><span>SQLite</span><span>Docs included</span></div>
           </div>
         </div>
@@ -626,7 +642,7 @@ a.tag-line svg{width:11px;height:11px}
         <span class="svc-n">02</span>
         <div class="svc-t"><h3>Server setup &amp; management</h3>
           <div class="svc-d">
-            <p>Channels, roles, permissions, onboarding, verification and staff workflows, set up properly the first time and actually maintained after. Staff teams stay organised, chats stay clean.</p>
+            <p>Channels, roles, permissions, verification and staff workflows, set up once and kept in order after. Your staff won't have to guess where things go, and the chats stay clean.</p>
             <div class="svc-tags"><span>Structure</span><span>AutoMod</span><span>Staff ops</span></div>
           </div>
         </div>
@@ -637,7 +653,7 @@ a.tag-line svg{width:11px;height:11px}
         <span class="svc-n">03</span>
         <div class="svc-t"><h3>Minecraft × Discord</h3>
           <div class="svc-d">
-            <p>Paper server setups, Skripts, custom plugins, webhook bridges, live player counts, tournaments and Discord ↔ Minecraft account linking. One connected ecosystem, not five loose tools.</p>
+            <p>Paper servers, Skripts, plugins, webhook bridges, live player counts, tournaments and Discord ↔ Minecraft account linking. Everything talks to each other instead of sitting in five separate tools.</p>
             <div class="svc-tags"><span>Paper</span><span>Java</span><span>Skript</span><span>Webhooks</span></div>
           </div>
         </div>
@@ -648,7 +664,7 @@ a.tag-line svg{width:11px;height:11px}
         <span class="svc-n">04</span>
         <div class="svc-t"><h3>Stores &amp; websites</h3>
           <div class="svc-d">
-            <p>Hand-written storefronts and landing pages like CloudMC's store. Fast, mobile-first and built to turn visitors into buyers, not just look pretty in a screenshot.</p>
+            <p>Storefronts and landing pages like the CloudMC store, hand-written in HTML, CSS and JS. Fast on phones, and built so people actually buy ranks and keys.</p>
             <div class="svc-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Storefronts</span></div>
           </div>
         </div>
@@ -659,7 +675,7 @@ a.tag-line svg{width:11px;height:11px}
         <span class="svc-n">05</span>
         <div class="svc-t"><h3>Creator marketing &amp; promos</h3>
           <div class="svc-d">
-            <p>Promotions and campaigns through Sponsify's 5,000+ member network, alongside creators like Living Legend, Spunky Insaan and UG Playz. Your server in front of the right audience.</p>
+            <p>Promos and campaigns through Sponsify's 5,000+ member network, working with creators like Living Legend, Spunky Insaan and UG Playz. I find the creators who fit your server, get the promo live and make sure it goes out on time.</p>
             <div class="svc-tags"><span>Sponsify</span><span>Campaigns</span><span>Creator network</span></div>
           </div>
         </div>
@@ -675,8 +691,8 @@ a.tag-line svg{width:11px;height:11px}
     <header class="sec-head">
       <p class="eyebrow rv">Selected work</p>
       <div class="sec-head-grid">
-        <h2 class="display rv" id="work-title">Built, shipped, still running.</h2>
-        <p class="lead rv" style="--d:.08s">Four places where I'm hands-on right now, plus a few things from the workbench. Real servers, real communities, real code in production.</p>
+        <h2 class="display rv" id="work-title">Things I've built that are still running.</h2>
+        <p class="lead rv" style="--d:.08s">These are the projects I'm hands-on with right now, plus a few older builds and side projects from the workbench.</p>
       </div>
     </header>
 
@@ -691,7 +707,7 @@ a.tag-line svg{width:11px;height:11px}
       <p class="case-role">Network Manager · Staff Manager · Bot Developer</p>
       <div class="case-body">
         <div class="case-copy">
-          <p>I'm not just the bot dev at ALPvP.net. I'm the Network &amp; Staff Manager: I handle everything in-game and on Discord, from the staff team and player support to how the whole place is run. And because off-the-shelf bots couldn't do the job, I built the custom Python bot myself with discord.py and SQLite, covering everything from moderation to account linking.</p>
+          <p>I'm the Network &amp; Staff Manager at ALPvP.net. I handle everything in-game and on Discord: the staff team, player support and how the network is run day to day. I also built our custom Python bot. Off-the-shelf bots couldn't cover tickets, Minecraft linking and staff tools the way we wanted, so I wrote it myself in discord.py with SQLite.</p>
           <figure class="dc" aria-label="Discord ticket panel posted by the ALPvP.net bot">
             <div class="dc-top"><span><b>#</b> open-a-ticket</span><span>ALPvP.net</span></div>
             <div class="dc-body">
@@ -708,14 +724,14 @@ a.tag-line svg{width:11px;height:11px}
             </div>
             <div class="dc-foot"><i></i><span>persistent view · transcript saved to SQLite on close</span></div>
           </figure>
-          <p class="pull">"Everything in-game, everything on Discord. One person accountable."</p>
+          <p class="pull">When something breaks in-game or on Discord, I'm the one who gets the ping.</p>
           <a class="tlink" href="#contact">Need a bot and someone to run it? <svg aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
         </div>
         <dl class="ledger" aria-label="What I build and manage at ALPvP.net">
           <div class="ledger-top"><span>What I manage &amp; build</span><span>26 modules · 38 tables</span></div>
           <div class="ledger-row">
             <dt>Network &amp; staff management</dt>
-            <dd>Running ALPvP.net end to end: in-game operations, the staff team, player support, promotions and the Discord server.</dd>
+            <dd>Running ALPvP.net day to day: in-game operations, the staff team, player support and the Discord server.</dd>
           </div>
           <div class="ledger-row">
             <dt>Moderation &amp; AutoMod</dt>
@@ -723,7 +739,7 @@ a.tag-line svg{width:11px;height:11px}
           </div>
           <div class="ledger-row">
             <dt>Audit logs</dt>
-            <dd>Deleted and edited messages, joins and leaves, role changes and voice activity, all logged where staff can actually find them.</dd>
+            <dd>Deleted and edited messages, joins and leaves, role changes and voice activity, all logged somewhere staff will actually look.</dd>
           </div>
           <div class="ledger-row">
             <dt>Onboarding &amp; support</dt>
@@ -756,10 +772,10 @@ a.tag-line svg{width:11px;height:11px}
       <p class="case-role">Marketing Manager · Creator campaigns</p>
       <div class="case-body">
         <div class="case-copy">
-          <p>Sponsify is a creator-first sponsorship agency: it pairs brands and servers with gaming creators. I run the marketing side, which means pitching, matching creators to the right campaign, chasing deliverables and getting promos live in front of a 5,000+ member community.</p>
-          <p>Half of it is group chats and spreadsheets. The other half is making sure the promo actually goes live on time.</p>
-          <p class="pull">"Pitch, match, launch, repeat. Yahi mera kaam hai."</p>
-          <a class="tlink" href="#contact">Put creators behind your server <svg aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+          <p>Sponsify connects brands and servers with gaming creators. I'm the Marketing Manager there, so my day is pitching, matching creators to campaigns, following up on deliverables and getting promos live in front of a 5,000+ member community.</p>
+          <p>A lot of it is group chats and spreadsheets. The part that matters is making sure the promo actually goes live when it's supposed to.</p>
+          <p class="pull">Creator, client aur deadline, teeno ke beech main hi rehta hoon.</p>
+          <a class="tlink" href="#contact">Want a promo campaign for your server? <svg aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
         </div>
 
         <div class="sp-roster">
@@ -799,7 +815,7 @@ a.tag-line svg{width:11px;height:11px}
               <div class="rc-subs">214K<span>subs</span></div>
             </li>
           </ul>
-          <p class="sp-also">Campaigns alongside <b>Living Legend</b>, <b>Spunky Insaan</b>, <b>UG Playz</b> and more.</p>
+          <p class="sp-also">I've also worked on campaigns with <b>Living Legend</b>, <b>Spunky Insaan</b>, <b>UG Playz</b> and others.</p>
         </div>
       </div>
 
@@ -847,9 +863,9 @@ a.tag-line svg{width:11px;height:11px}
         </div>
         <h3>CloudMC</h3>
         <p class="caso-role">Owner · Store, server &amp; custom tooling</p>
-        <p class="caso-desc">I own CloudMC, a Minecraft store and server. That means the whole stack: the storefront selling ranks, points and crate keys, the server and staff side, and the custom Python bot and plugins that hold it together.</p>
+        <p class="caso-desc">CloudMC is my own Minecraft store and server. I handle all of it: the storefront that sells ranks, points and crate keys, the server and staff side, and the custom Python bot and plugins that keep it running.</p>
         <ul class="ticks">
-          <li><b>CloudMC Store</b> · storefront for ranks, points and crate keys, built and run by me</li>
+          <li><b>CloudMC Store</b> · the storefront for ranks, points and crate keys. I built it and I run it</li>
           <li><b>Server &amp; staff management</b> · day-to-day operations and team coordination</li>
           <li><b>Python bot</b> · custom tooling built for the CloudMC community</li>
           <li><b>Custom plugins</b> · anticheat logs and every command pushed to Discord via webhooks, plus a custom animation plugin</li>
@@ -869,7 +885,7 @@ a.tag-line svg{width:11px;height:11px}
         </div>
         <h3>City of Genius</h3>
         <p class="caso-role">Admin · YesGeniusGamerz's community · 300+ members</p>
-        <p class="caso-desc">I'm an admin in City of Genius, the community around YouTuber YesGeniusGamerz. I handle chat management and staff management: keeping conversations clean, the staff team coordinated and the place running smoothly for 300+ members.</p>
+        <p class="caso-desc">I'm an admin in City of Genius, the Discord community around YouTuber YesGeniusGamerz. I look after chat and the staff team: keeping channels clean, making sure staff actually do their job and helping the place run smoothly for its 300+ members.</p>
         <ul class="ticks">
           <li><b>Chat management</b> · keeping channels clean, active and welcoming</li>
           <li><b>Staff management</b> · coordinating the team and keeping standards high</li>
@@ -887,8 +903,8 @@ a.tag-line svg{width:11px;height:11px}
     <!-- WORKBENCH -->
     <div class="bench">
       <div class="bench-head rv">
-        <h3>More from the workbench</h3>
-        <span>Side builds · experiments · older wins</span>
+        <h3>Other things I've built</h3>
+        <span>Side projects · older builds</span>
       </div>
       <div class="bench-grid">
         <div class="bench-i rv">
@@ -926,8 +942,8 @@ a.tag-line svg{width:11px;height:11px}
     <header class="sec-head">
       <p class="eyebrow rv">How it works</p>
       <div class="sec-head-grid">
-        <h2 class="display rv" id="proc-title">From first DM to live, without the mess.</h2>
-        <p class="lead rv" style="--d:.08s">You've probably been burned by a dev who went quiet halfway. Here's how I make sure that doesn't happen.</p>
+        <h2 class="display rv" id="proc-title">What happens after you DM me.</h2>
+        <p class="lead rv" style="--d:.08s">Maybe you've already had a dev go quiet on you halfway through. Here's how I make sure that doesn't happen with me.</p>
       </div>
     </header>
 
@@ -935,28 +951,28 @@ a.tag-line svg{width:11px;height:11px}
       <div class="step rv">
         <span class="step-n">01</span>
         <h3>Tell me what you need</h3>
-        <p>Message me on Discord with your server, what's broken or what you want built, and a rough budget if you have one. No forms, no calls, no 10-page brief.</p>
+        <p>Message me on Discord. Tell me about your server, what's broken or what you want built, and a rough budget if you have one. That's all I need to get started.</p>
       </div>
       <div class="step rv" style="--d:.06s">
         <span class="step-n">02</span>
         <h3>Get a fixed quote</h3>
-        <p>You get a clear scope, a fixed price and a realistic timeline before anything starts. No hourly surprises, no vague estimates.</p>
+        <p>Before anything starts you get the scope in writing, a fixed price and a timeline I actually think I can hit. No hourly billing surprises.</p>
       </div>
       <div class="step rv" style="--d:.12s">
         <span class="step-n">03</span>
         <h3>Built in the open</h3>
-        <p>You watch it come together on a staging server and can course-correct early. I don't disappear for three weeks and come back with a surprise.</p>
+        <p>You can watch it come together on a staging server and tell me early if something feels off. I'd rather hear it then than after launch.</p>
       </div>
       <div class="step rv" style="--d:.18s">
         <span class="step-n">04</span>
         <h3>Launch &amp; handover</h3>
-        <p>The bot goes live with full command docs and setup notes, and I walk you through everything. Ongoing maintenance is there if you want it.</p>
+        <p>I put it live, hand over the command docs and setup notes, and walk you through how to use and host it. If you want me to keep maintaining it after that, we can sort out a monthly rate.</p>
       </div>
     </div>
 
     <div class="promise rv">
       <span>Fixed quote before I start</span>
-      <span>Updates in the open</span>
+      <span>Updates while I build</span>
       <span>Docs handed over at launch</span>
       <span>English ya Hindi, dono chalega</span>
     </div>
@@ -969,38 +985,38 @@ a.tag-line svg{width:11px;height:11px}
     <div class="faq-left">
       <p class="eyebrow rv">FAQ</p>
       <h2 class="display rv" id="faq-title">Questions owners usually ask.</h2>
-      <p class="lead rv" style="--d:.06s">Short version: tell me what you need and you'll get the price, the timeline and a straight answer. No pressure either way.</p>
+      <p class="lead rv" style="--d:.06s">Short version: tell me what you need and I'll give you a price, a timeline and a straight answer. If it's not a good fit, I'll say so.</p>
       <button class="tlink rv" style="--d:.1s" type="button" data-copy="tanishk.irl" data-label="Ask me on Discord" data-copied="Copied. Ask away"><span class="btn-label">Ask me on Discord</span> <svg aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
     </div>
 
     <div class="faq-list rv">
       <details class="faq-item" open>
         <summary>How much does a bot cost?<span class="fi" aria-hidden="true"></span></summary>
-        <div class="faq-a">Depends on scope. A focused feature or a ticket system is a smaller job; a full multi-module bot like ALPvP's is a bigger project. DM me what you need and you'll get a fixed quote, no obligation.</div>
+        <div class="faq-a">It depends on how much you need. One feature or a ticket system is a small job; a bot like ALPvP's with 26 modules is a much bigger one. DM me what you have in mind and you'll get a fixed quote, no strings attached.</div>
       </details>
       <details class="faq-item">
         <summary>How long will it take?<span class="fi" aria-hidden="true"></span></summary>
-        <div class="faq-a">Smaller features and server setups can go live in days. Full bots get a realistic deadline before I start. I'd rather give you a real date than a fast one.</div>
+        <div class="faq-a">Small features and server setups can be live in a few days. For a full bot I give you a real date before I start. I'd rather be honest than fast.</div>
       </details>
       <details class="faq-item">
         <summary>Do you work with smaller servers?<span class="fi" aria-hidden="true"></span></summary>
-        <div class="faq-a">Yes. I've worked with 100+ Discord servers, from fresh launches to a 40,000-member community. If you care about your server, size doesn't matter.</div>
+        <div class="faq-a">Yes. I've worked with 100+ Discord servers, from ones that just launched to a 40,000-member community. If your server matters to you, the size doesn't matter to me.</div>
       </details>
       <details class="faq-item">
         <summary>What do you build with?<span class="fi" aria-hidden="true"></span></summary>
-        <div class="faq-a">Python (discord.py, SQLite) for bots. Paper, Skript and custom plugins for Minecraft. Hand-written HTML, CSS and JS for stores and sites. No page-builder templates, no bloated dependencies.</div>
+        <div class="faq-a">Python (discord.py, SQLite) for bots. Paper, Skript and custom plugins for Minecraft. Hand-written HTML, CSS and JS for stores and sites. No page builders, no bloated templates.</div>
       </details>
       <details class="faq-item">
         <summary>Can we talk in Hindi?<span class="fi" aria-hidden="true"></span></summary>
-        <div class="faq-a">Bilkul. English, Hindi ya Hinglish, jo comfortable ho.</div>
+        <div class="faq-a">Bilkul. English, Hindi ya Hinglish, jo aapko comfortable lage.</div>
       </details>
       <details class="faq-item">
         <summary>What happens after launch?<span class="fi" aria-hidden="true"></span></summary>
-        <div class="faq-a">You get full command documentation and setup notes. If you want ongoing tweaks and new features later, maintenance can be added as a monthly arrangement.</div>
+        <div class="faq-a">You get the full command documentation and setup notes. If you want tweaks or new features later, I offer monthly maintenance.</div>
       </details>
       <details class="faq-item">
         <summary>How do I start?<span class="fi" aria-hidden="true"></span></summary>
-        <div class="faq-a">Copy my Discord (tanishk.irl) and send a DM with what you need. If I'm not the right fit, I'll tell you straight.</div>
+        <div class="faq-a">Copy my Discord (tanishk.irl) and DM me what you need. If I'm not the right person for it, I'll tell you straight away.</div>
       </details>
     </div>
   </div>
@@ -1010,10 +1026,10 @@ a.tag-line svg{width:11px;height:11px}
 <section class="cta" id="contact" aria-labelledby="cta-title">
   <div class="wrap">
     <p class="eyebrow rv">Let's talk</p>
-    <h2 class="rv" id="cta-title">Your server is one DM away from running itself.</h2>
+    <h2 class="rv" id="cta-title">Tell me what your server needs.</h2>
     <div class="cta-grid">
       <div class="cta-copy rv" style="--d:.06s">
-        <p>Tell me what's broken or what you want built. You'll get a straight answer and a fixed quote. No forms, no calls, no fluff.</p>
+        <p>Describe what's broken or what you want built. I'll reply with what it'll take, what it'll cost and when you'll have it.</p>
         <div class="cta-actions">
           <button class="btn btn-ink btn-lg" type="button" data-copy="tanishk.irl" data-label="Copy Discord · tanishk.irl" data-copied="Copied. Now paste it in Discord">
             <svg aria-hidden="true"><use href="#i-copy"/></svg><span class="btn-label">Copy Discord · tanishk.irl</span>
@@ -1021,13 +1037,13 @@ a.tag-line svg{width:11px;height:11px}
           <a class="cta-mail" href="mailto:workwithtanishkbhardwaj@gmail.com">workwithtanishkbhardwaj@gmail.com</a>
         </div>
       </div>
-      <div class="book rv" style="--d:.12s" aria-label="Booking open for January 2027, limited slots, solo run">
+      <div class="book rv" style="--d:.12s" aria-label="Booking open for January 2027, a few slots, I work alone">
         <span class="book-k">Booking open</span>
         <span class="book-big">Jan 2027</span>
-        <span class="book-sub">Limited slots · solo run</span>
+        <span class="book-sub">A few slots · I work alone</span>
       </div>
     </div>
-    <p class="cta-small rv" style="--d:.16s">Solo by design. A few projects at a time, each one done properly.</p>
+    <p class="cta-small rv" style="--d:.16s">I work alone and take on a few projects at a time, so each one gets my full attention.</p>
   </div>
 </section>
 
@@ -1086,21 +1102,42 @@ a.tag-line svg{width:11px;height:11px}
   window.addEventListener('resize', onScroll);
   onScroll();
 
+  /* highlight the section you're reading in the nav */
+  var spyLinks = Array.prototype.slice.call(document.querySelectorAll('#navLinks a'));
+  var spySecs = spyLinks.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  var spyQueued = false;
+  function spy(){
+    spyQueued = false;
+    var line = window.scrollY + (nav.offsetHeight || 72) + Math.min(window.innerHeight * .35, 280);
+    var idx = -1;
+    for(var i = 0; i < spySecs.length; i++){
+      var s = spySecs[i];
+      if(s && s.offsetTop <= line && line < s.offsetTop + s.offsetHeight) idx = i;
+    }
+    spyLinks.forEach(function(a, i){ if(i === idx) a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current'); });
+  }
+  window.addEventListener('scroll', function(){ if(!spyQueued){ spyQueued = true; requestAnimationFrame(spy); } }, {passive:true});
+  window.addEventListener('resize', spy);
+  spy();
+
   /* mobile menu */
   var menuBtn = document.getElementById('menuBtn');
-  function closeMenu(){
+  function closeMenu(refocus){
+    if(!nav.classList.contains('open')) return;
     nav.classList.remove('open');
     menuBtn.setAttribute('aria-expanded','false');
     menuBtn.setAttribute('aria-label','Open menu');
+    if(refocus) menuBtn.focus();
   }
   menuBtn.addEventListener('click', function(){
     var open = nav.classList.toggle('open');
     menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
     menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    if(open){ var first = nav.querySelector('#navLinks a'); if(first) setTimeout(function(){ if(nav.classList.contains('open')) first.focus(); }, 60); }
   });
-  document.querySelectorAll('#navLinks a').forEach(function(a){ a.addEventListener('click', closeMenu); });
-  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeMenu(); });
-  window.addEventListener('resize', function(){ if(window.innerWidth > 900) closeMenu(); });
+  document.querySelectorAll('#navLinks a').forEach(function(a){ a.addEventListener('click', function(){ closeMenu(false); }); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeMenu(true); });
+  window.addEventListener('resize', function(){ if(window.innerWidth > 900) closeMenu(false); });
 
   /* reveal on scroll */
   var rv = document.querySelectorAll('.rv');
@@ -1204,6 +1241,7 @@ a.tag-line svg{width:11px;height:11px}
     ];
     var ti = 1;
     setInterval(function(){
+      if(document.hidden) return;
       ti = (ti + 1) % events.length;
       lines.forEach(function(line){
         line.textContent = events[ti];
